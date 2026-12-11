@@ -5,12 +5,12 @@
 -- Refer to https://wiki.hypr.land/configuring/core/config-options/
 hl.config({
   general = {
-    gaps_in          = 8,
-    gaps_out         = 10,
+    gaps_in  = 5,
+    gaps_out = 12,
 
-    border_size      = 1,
+    border_size = 1,
 
-    col              = {
+    col = {
       active_border   = { colors = { "rgba(33ccffFF)", "rgba(00ff99FF)" }, angle = 45 },
       inactive_border = "rgba(595959FF)"
     },
@@ -19,28 +19,27 @@ hl.config({
     resize_on_border = false,
 
     -- Please see https://wiki.hypr.land/configuring/extra/tearing/ before you turn this on
-    allow_tearing    = false,
-
+    allow_tearing = false
   },
 
   decoration = {
-    rounding         = 18,
-    rounding_power   = 7,
+    rounding       = 18,
+    rounding_power = 7,
 
-    dim_inactive     = true,
-    dim_strength     = 0.12,
+    dim_inactive = true,
+    dim_strength = 0.12,
     -- Change transparency of focused and unfocused windows
     active_opacity   = 0.80,
     inactive_opacity = 0.9,
 
-    shadow           = {
+    shadow = {
       enabled      = true,
       range        = 20,
       render_power = 3,
-      color        = 0x13181A,
+      color        = 0x13181A
     },
 
-    blur             = {
+    blur = {
       enabled  = true,
       size     = 20,
       passes   = 3,
@@ -50,7 +49,7 @@ hl.config({
 
   animations = {
     enabled = true
-  }
+  },
 })
 
 -- Default curves and animations, see https://wiki.hypr.land/configuring/core/animations/

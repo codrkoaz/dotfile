@@ -1,32 +1,18 @@
-
 import QtQuick
-import QtQuick.Controls
+import Quickshell
 
 Text {
-anchors.centerIn: parent
-    id: clockDisplay
+    id: clock
+    // anchors.centerIn: parent
     color: "white"
     font.pixelSize: 14
-
-    function updateClock() {
-        var now = new Date()
-
-        var h = now.getHours() % 12
-        if (h === 0) h = 12
-
-        var m = now.getMinutes()
-
-        clockDisplay.text =
-            (h < 10 ? "0" : "") + h + ":" +
-            (m < 10 ? "0" : "") + m 
+    SystemClock {
+        id: sysclock
+        precision: SystemClock.Minutes
     }
-
-    Component.onCompleted: updateClock()
-
-    Timer {
-        interval: 1000
-        running: true
-        repeat: true
-        onTriggered: clockDisplay.updateClock()
+    text: Qt.formatDateTime(sysclock.date, "h:mm AP").replace(/ AM| PM/, "")
+    font {
+        weight: 800
+        family: "SF Pro Display"
     }
 }
