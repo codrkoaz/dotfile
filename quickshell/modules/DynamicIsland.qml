@@ -14,7 +14,7 @@ PanelWindow {
     exclusionMode: ExclusionMode.Normal
     exclusiveZone: 30
 
-    implicitWidth: 560
+    implicitWidth: 580
     implicitHeight: 380
 
     color: "transparent"
@@ -35,9 +35,9 @@ PanelWindow {
 
         property bool expanded: hover.hovered || launcherOpen || pickerOpen || osdVisible
 
-        width: launcherOpen ? 380 : pickerOpen ? 540 : osdVisible ? 320 : hover.hovered ? 520 : 60
+        width: launcherOpen ? 380 : pickerOpen ? 540 : osdVisible ? 320 : hover.hovered ? 530 : 60
 
-        height: launcherOpen ? 300 : pickerOpen ? 160 : osdVisible ? 60 : hover.hovered ? 140 : 30
+        height: launcherOpen ? 300 : pickerOpen ? 160 : osdVisible ? 60 : hover.hovered ? 180 : 30
 
         cornerRadius: expanded ? 30 : height / 2
 

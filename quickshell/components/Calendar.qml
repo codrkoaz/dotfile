@@ -28,7 +28,7 @@ Item {
                 required property int index
 
                 width: 30
-                height: 122
+                height: 113
 
                 property var dayDate: {
                     const now = calendarClock.date;
@@ -50,7 +50,7 @@ Item {
 
                 Column {
                     anchors.centerIn: parent
-                    spacing: 13
+                    spacing: 10
 
                     opacity: dayOpacity
 
@@ -81,7 +81,7 @@ Item {
 
                     Rectangle {
                         width: 30
-                        height: 30
+                        height: 2
 
                         anchors.horizontalCenter: parent.horizontalCenter
 

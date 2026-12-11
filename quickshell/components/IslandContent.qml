@@ -22,18 +22,18 @@ Item {
 
         Clock {
             anchors.top: parent.top
-            anchors.topMargin: 22
+            anchors.topMargin: 35
             anchors.horizontalCenter: parent.horizontalCenter
 
             font {
-                pixelSize: 22
+                pixelSize: 26
                 weight: 650
                 family: "SF Pro Display"
             }
         }
         Calendar {
             anchors.top: parent.top
-            anchors.topMargin: 30
+            anchors.topMargin: 50
             anchors.horizontalCenter: parent.horizontalCenter
         }
     }
