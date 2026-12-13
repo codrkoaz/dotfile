@@ -1,0 +1,31 @@
+
+#!/usr/bin/env bash
+
+set -euo pipefail
+
+WALLPAPER="${1:-}"
+
+if [[ -z "$WALLPAPER" ]]; then
+    echo "Usage: island-wallpaper-apply /path/to/wallpaper"
+    exit 1
+fi
+
+if [[ ! -f "$WALLPAPER" ]]; then
+    echo "Wallpaper not found: $WALLPAPER"
+    exit 1
+fi
+
+WALLPAPER="$(realpath "$WALLPAPER")"
+
+if ! command -v awww >/dev/null 2>&1; then
+    echo "Error: awww is not installed."
+    exit 1
+fi
+
+awww img "$WALLPAPER" \
+    --transition-type fade \
+    --transition-duration 1
+
+echo "$WALLPAPER" > "$HOME/Dev/dotfile/quickshell/current-wallpaper"
+
+echo "Wallpaper applied: $WALLPAPER"

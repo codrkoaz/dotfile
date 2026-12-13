@@ -3,7 +3,7 @@ import QtQuick
 import "modules"
 
 ShellRoot {
-DynamicIsland{}
+    DynamicIsland {}
     PanelWindow {
         anchors {
             top: true
@@ -12,7 +12,5 @@ DynamicIsland{}
         }
         implicitHeight: 40
         color: "transparent"
-
-       
     }
 }

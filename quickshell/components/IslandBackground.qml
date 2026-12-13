@@ -10,4 +10,5 @@ Rectangle {
     property real backgroundOpacity: 1
     color: Qt.rgba(backgroundColor.r, backgroundColor.g, backgroundColor.b, backgroundOpacity)
     clip: true
+    property string pickerMode: ""
 }

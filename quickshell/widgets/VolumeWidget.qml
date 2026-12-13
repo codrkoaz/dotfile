@@ -1,0 +1,1 @@
+Quickshell.Services.Pipewire

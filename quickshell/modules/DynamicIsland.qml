@@ -1,7 +1,10 @@
 import Quickshell
+import Quickshell.Io
+import Quickshell.Hyprland
+import Quickshell.Wayland
 import QtQuick
 import "../components"
-import "../theme"
+import "../settings"
 
 PanelWindow {
     id: panelWindow
@@ -11,6 +14,7 @@ PanelWindow {
     margins {
         top: 8
     }
+
     exclusionMode: ExclusionMode.Normal
     exclusiveZone: 30
 
@@ -18,8 +22,38 @@ PanelWindow {
     implicitHeight: 380
 
     color: "transparent"
+
     mask: Region {
         item: pill
+    }
+
+    Ipc {
+        onOpenWallpapers: {
+            pill.pickerMode = "themes";
+        }
+
+        onOpenThemes: {
+            pill.pickerMode = "themes";
+        }
+    }
+
+    WlrLayershell.keyboardFocus: pill.pickerOpen ? WlrKeyboardFocus.Exclusive : WlrKeyboardFocus.None
+
+    Timer {
+        id: grabDelay
+
+        interval: 60
+        repeat: false
+        running: pill.pickerOpen
+    }
+
+    HyprlandFocusGrab {
+        windows: [panelWindow]
+        active: pill.pickerOpen && !grabDelay.running
+
+        onCleared: {
+            pill.pickerMode = "";
+        }
     }
 
     IslandBackground {
@@ -33,11 +67,15 @@ PanelWindow {
         property bool pickerOpen: pickerMode !== ""
         property bool osdVisible: false
 
+        property color selectedThemeColor: "#2E3440"
+        property string selectedThemeName: "Nord"
+        property string selectedThemeFolder: "nord"
+
         property bool expanded: hover.hovered || launcherOpen || pickerOpen || osdVisible
 
         width: launcherOpen ? 380 : pickerOpen ? 540 : osdVisible ? 320 : hover.hovered ? 530 : 60
 
-        height: launcherOpen ? 300 : pickerOpen ? 160 : osdVisible ? 60 : hover.hovered ? 180 : 30
+        height: launcherOpen ? 300 : pickerOpen ? 190 : osdVisible ? 60 : hover.hovered ? 180 : 30
 
         cornerRadius: expanded ? 30 : height / 2
 
@@ -61,8 +99,8 @@ PanelWindow {
 
         Behavior on radius {
             NumberAnimation {
-                duration: 500
-                easing.type: Easing.OutCubic
+                duration: 100
+                easing.type: Easing.OutBack
             }
         }
 
@@ -80,9 +118,26 @@ PanelWindow {
                 }
             }
         }
+
         IslandContent {
             anchors.fill: parent
             expanded: pill.expanded
+            visible: pill.pickerMode === ""
+        }
+
+        Themes {
+            anchors.fill: parent
+            visible: pill.pickerMode === "themes"
+            z: 10
+
+            onThemeSelected: (themeName, themeColor, themeFolder) => {
+                pill.selectedThemeName = themeName;
+                pill.selectedThemeFolder = themeFolder;
+            }
+
+            onClosePicker: {
+                pill.pickerMode = "";
+            }
         }
     }
 }
