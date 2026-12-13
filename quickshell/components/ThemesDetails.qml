@@ -144,21 +144,21 @@ Item {
                     }
                 }
 
-//                 Rectangle {
-//                     visible: isCurrent
-// 
-//                     width: 9
-//                     height: 9
-//                     radius: 5
-//                     color: "#8ad7e8"
-// 
-//                     anchors.top: parent.top
-//                     anchors.right: parent.right
-//                     anchors.topMargin: 5
-//                     anchors.rightMargin: 5
-// 
-//                     z: 2
-//                 }
+                Rectangle {
+                    visible: isCurrent
+
+                    width: 9
+                    height: 9
+                    radius: 5
+                    color: "#8ad7e8"
+
+                    anchors.top: parent.top
+                    anchors.right: parent.right
+                    anchors.topMargin: 5
+                    anchors.rightMargin: 5
+
+                    z: 2
+                }
 
                 MouseArea {
                     anchors.fill: parent

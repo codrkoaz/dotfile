@@ -12,7 +12,7 @@ Text {
     }
     text: Qt.formatDateTime(sysclock.date, "h:mm AP").replace(/ AM| PM/, "")
     font {
-        weight: 800
+        weight: 600
         family: "SF Pro Display"
     }
 }

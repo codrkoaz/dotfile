@@ -12,11 +12,11 @@ PanelWindow {
     anchors.top: true
 
     margins {
-        top: 8
+        top: -7
     }
 
     exclusionMode: ExclusionMode.Normal
-    exclusiveZone: 30
+    exclusiveZone: 35
 
     implicitWidth: 580
     implicitHeight: 380
@@ -73,9 +73,9 @@ PanelWindow {
 
         property bool expanded: hover.hovered || launcherOpen || pickerOpen || osdVisible
 
-        width: launcherOpen ? 380 : pickerOpen ? 540 : osdVisible ? 320 : hover.hovered ? 530 : 60
+        width: launcherOpen ? 380 : pickerOpen ? 540 : osdVisible ? 320 : hover.hovered ? 530 : 68
 
-        height: launcherOpen ? 300 : pickerOpen ? 190 : osdVisible ? 60 : hover.hovered ? 180 : 30
+        height: launcherOpen ? 300 : pickerOpen ? 190 : osdVisible ? 68 : hover.hovered ? 180 : 30
 
         cornerRadius: expanded ? 30 : height / 2
 
@@ -85,22 +85,22 @@ PanelWindow {
 
         Behavior on width {
             NumberAnimation {
-                duration: 400
+                duration: 250
                 easing.type: Easing.OutBack
             }
         }
 
         Behavior on height {
             NumberAnimation {
-                duration: 400
-                easing.type: Easing.OutBack
+                duration: 200
+                easing.type: Easing.OutCubic
             }
         }
 
         Behavior on radius {
             NumberAnimation {
                 duration: 100
-                easing.type: Easing.OutBack
+                easing.type: Easing.OutCubic
             }
         }
 

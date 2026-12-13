@@ -5,8 +5,8 @@
 -- Refer to https://wiki.hypr.land/configuring/core/config-options/
 hl.config({
   general = {
-    gaps_in  = 5,
-    gaps_out = 12,
+    gaps_in  = 3,
+    gaps_out = 10,
 
     border_size = 1,
 
@@ -27,9 +27,9 @@ hl.config({
     rounding_power = 7,
 
     dim_inactive = true,
-    dim_strength = 0.12,
+    dim_strength = 0.21,
     -- Change transparency of focused and unfocused windows
-    active_opacity   = 0.80,
+    active_opacity   = .89,
     inactive_opacity = 0.9,
 
     shadow = {
