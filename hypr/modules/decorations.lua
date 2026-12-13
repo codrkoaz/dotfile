@@ -26,11 +26,11 @@ hl.config({
     rounding       = 16,
     rounding_power = 7,
 
-    dim_inactive = true,
-    dim_strength = 0.21,
+    dim_inactive = false,
+    dim_strength = 0,
     -- Change transparency of focused and unfocused windows
-    active_opacity   = .89,
-    inactive_opacity = 0.9,
+    active_opacity   = 1,
+    inactive_opacity = 0.99,
 
     shadow = {
       enabled      = true,

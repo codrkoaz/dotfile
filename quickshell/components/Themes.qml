@@ -21,7 +21,6 @@ Item {
 
     property string themeFile: Quickshell.shellDir + "/settings/current-theme"
 
-    // Five coding themes
     property var themeList: [
         {
             name: "Nord",
@@ -59,7 +58,6 @@ Item {
 
     property var selectedTheme: currentIndex >= 0 && currentIndex < themeList.length ? themeList[currentIndex] : themeList[0]
 
-    // Switch keyboard focus between gallery and detail view
     function focusCurrentView() {
         Qt.callLater(() => {
             if (!visible)
@@ -68,11 +66,10 @@ Item {
             if (detailView)
                 wallpaperPicker.forceActiveFocus();
             else
-                themePicker.forceActiveFocus();
+                themeGallery.focusGallery();
         });
     }
 
-    // Select a theme and open its detail view
     function selectTheme(index) {
         if (index < 0 || index >= themeList.length)
             return;
@@ -98,16 +95,8 @@ Item {
 
         const originalIndex = themeList.findIndex(theme => theme.name === name);
 
-        selectTheme(originalIndex);
-    }
-
-    function filteredSelectedIndex() {
-        if (currentIndex < 0 || currentIndex >= themeList.length)
-            return -1;
-
-        const name = themeList[currentIndex].name;
-
-        return filteredThemes.findIndex(theme => theme.name === name);
+        if (originalIndex >= 0)
+            selectTheme(originalIndex);
     }
 
     function returnToGallery() {
@@ -115,7 +104,6 @@ Item {
         focusCurrentView();
     }
 
-    // Apply selected wallpaper
     function applyWallpaper(index) {
         if (index < 0 || index >= wallpaperModel.count)
             return;
@@ -176,7 +164,7 @@ Item {
         running: false
     }
 
-    // Wallpaper application process
+    // Apply wallpaper
     Process {
         id: wallpaperSetter
 
@@ -200,7 +188,7 @@ Item {
         }
     }
 
-    // Load images from the selected theme folder
+    // Wallpaper folder model
     FolderListModel {
         id: wallpaperModel
 
@@ -219,7 +207,7 @@ Item {
         }
     }
 
-    // Background follows the selected coding theme
+    // Background
     Rectangle {
         anchors.fill: parent
         radius: 30
@@ -230,75 +218,68 @@ Item {
     // THEME GALLERY
     // =====================================
 
-    Column {
+    ThemeGallery {
+        id: themeGallery
+
         anchors.fill: parent
-        anchors.margins: 18
-        spacing: 6
 
         visible: !themes.detailView
 
-        // Search header
+        themes: themes.themeList
+        currentIndex: themes.currentIndex
+        searchText: themes.searchText
+
+        onSearchTextChanged: {
+            themes.searchText = searchText;
+        }
+
+        onThemeSelected: index => {
+            themes.selectFilteredTheme(index);
+        }
+
+        onClosePicker: {
+            themes.closePicker();
+        }
+    }
+
+    // =====================================
+    // WALLPAPER GALLERY
+    // =====================================
+
+    Column {
+        anchors.fill: parent
+
+        anchors.leftMargin: 18
+        anchors.rightMargin: 18
+        anchors.topMargin: 14
+        anchors.bottomMargin: 14
+
+        spacing: 8
+
+        visible: themes.detailView
+
+        // Header
         Row {
             width: parent.width
             height: 22
-            spacing: 8
 
-            TextField {
-                id: themeSearch
-
-                width: 180
-                height: 22
-
-                placeholderText: "Search themes..."
-                text: themes.searchText
+            Text {
+                text: "Wallpaper"
 
                 color: "white"
-                placeholderTextColor: "#858585"
+                font.pixelSize: 13
+                font.bold: true
 
-                font.pixelSize: 11
-                verticalAlignment: TextInput.AlignVCenter
-
-                background: Rectangle {
-                    radius: 7
-                    color: "transparent"
-                    border.width: 0
-                    border.color: "transparent"
-                }
-
-                leftPadding: 9
-                rightPadding: 7
-
-                onTextChanged: {
-                    themes.searchText = text;
-                }
-
-                Keys.onDownPressed: {
-                    if (themes.filteredThemes.length > 0)
-                        themePicker.forceActiveFocus();
-                }
-
-                Keys.onReturnPressed: {
-                    if (themes.filteredThemes.length > 0)
-                        themes.selectFilteredTheme(0);
-                }
-
-                Keys.onEnterPressed: {
-                    if (themes.filteredThemes.length > 0)
-                        themes.selectFilteredTheme(0);
-                }
-
-                Keys.onEscapePressed: {
-                    themes.closePicker();
-                }
+                anchors.verticalCenter: parent.verticalCenter
             }
 
             Item {
-                width: parent.width - 250
+                width: parent.width - 100
                 height: 1
             }
 
             Text {
-                text: (themePicker.currentIndex + 1) + " / " + themes.filteredThemes.length
+                text: themes.selectedTheme.name
 
                 color: "#888888"
                 font.pixelSize: 9
@@ -307,264 +288,16 @@ Item {
             }
         }
 
-        // Theme cards
-        ListView {
-            id: themePicker
-
-            width: parent.width
-            height: 75
-
-            orientation: ListView.Horizontal
-            spacing: 10
-            clip: true
-
-            model: themes.filteredThemes
-
-            focus: !themes.detailView
-            enabled: !themes.detailView
-
-            currentIndex: {
-                const selectedIndex = themes.filteredSelectedIndex();
-
-                if (selectedIndex >= 0)
-                    return selectedIndex;
-
-                return count > 0 ? 0 : -1;
-            }
-
-            delegate: Item {
-                required property var modelData
-                required property int index
-
-                width: 100
-                height: 75
-
-                property bool selected: themes.currentIndex >= 0 && themes.currentIndex < themes.themeList.length && themes.themeList[themes.currentIndex].name === modelData.name
-
-                Rectangle {
-                    anchors.centerIn: parent
-
-                    width: selected ? 100 : 92
-                    height: selected ? 75 : 67
-
-                    radius: selected ? 12 : 9
-
-                    color: "#202020"
-
-                    border.width: selected ? 1.5 : 1
-                    border.color: selected ? "#8ad7e8" : "#444444"
-
-                    Behavior on width {
-                        NumberAnimation {
-                            duration: 100
-                        }
-                    }
-
-                    Behavior on height {
-                        NumberAnimation {
-                            duration: 100
-                        }
-                    }
-
-                    Column {
-                        anchors.centerIn: parent
-                        spacing: 9
-
-                        Row {
-                            anchors.horizontalCenter: parent.horizontalCenter
-                            spacing: 4
-
-                            Repeater {
-                                model: modelData.colors
-
-                                Rectangle {
-                                    required property string modelData
-
-                                    width: 11
-                                    height: 11
-                                    radius: 6
-
-                                    color: modelData
-                                    border.width: 0
-                                }
-                            }
-                        }
-
-                        Text {
-                            width: 100
-
-                            text: modelData.name
-                            color: "white"
-
-                            font.pixelSize: 10
-                            horizontalAlignment: Text.AlignHCenter
-                        }
-                    }
-                }
-
-                Rectangle {
-                    visible: selected
-
-                    width: 9
-                    height: 9
-                    radius: 5
-
-                    color: "#8ad7e8"
-
-                    anchors.top: parent.top
-                    anchors.right: parent.right
-                    anchors.topMargin: 4
-                    anchors.rightMargin: 4
-
-                    z: 2
-                }
-
-                MouseArea {
-                    anchors.fill: parent
-
-                    cursorShape: Qt.PointingHandCursor
-
-                    onClicked: {
-                        themePicker.currentIndex = index;
-                        themes.selectFilteredTheme(index);
-                    }
-                }
-            }
-
-            Keys.onLeftPressed: {
-                if (currentIndex > 0) {
-                    currentIndex--;
-                    themes.currentIndex = themes.themeList.indexOf(themes.filteredThemes[currentIndex]);
-                }
-            }
-
-            Keys.onRightPressed: {
-                if (currentIndex < count - 1) {
-                    currentIndex++;
-                    themes.currentIndex = themes.themeList.indexOf(themes.filteredThemes[currentIndex]);
-                }
-            }
-
-            Keys.onReturnPressed: {
-                themes.selectTheme(themes.currentIndex);
-            }
-
-            Keys.onEnterPressed: {
-                themes.selectTheme(themes.currentIndex);
-            }
-            // Gallery footer
-            Row {
-                width: parent.width
-                height: 16
-
-                Text {
-                    anchors.verticalCenter: parent.verticalCenter
-
-                    text: themes.selectedTheme.name
-
-                    color: "#888888"
-                    font.pixelSize: 9
-                }
-
-                Item {
-                    width: parent.width - 180
-                    height: 1
-                }
-            }
-        }
-    }
-    // =====================================
-    // SELECTED THEME DETAIL
-    // =====================================
-
-    Column {
-        anchors.fill: parent
-        anchors.margins: 14
-        spacing: 5
-
-        visible: themes.detailView
-
-        // Header and Back button
-        Row {
-            width: parent.width
-            height: 20
-            spacing: 10
-
-            Rectangle {
-                width: 45
-                height: 20
-                radius: 6
-
-                color: "transparent"
-
-                Text {
-                    anchors.centerIn: parent
-
-                    text: "‹"
-                    color: "white"
-                    font.pixelSize: 10
-                }
-
-                MouseArea {
-                    anchors.fill: parent
-                    cursorShape: Qt.PointingHandCursor
-
-                    onClicked: {
-                        themes.returnToGallery();
-                    }
-                }
-            }
-
-            Text {
-                width: parent.width - 65
-                height: parent.height
-
-                text: themes.selectedTheme.name
-
-                color: "white"
-                font.pixelSize: 13
-                font.bold: true
-
-                verticalAlignment: Text.AlignVCenter
-                horizontalAlignment: Text.AlignHCenter
-            }
-        }
-
-        // Six-color palette
-        Row {
-            width: parent.width
-            height: 22
-            spacing: 9
-
-            Repeater {
-                model: themes.selectedTheme.colors
-
-                Rectangle {
-                    required property string modelData
-
-                    width: 18
-                    height: 18
-                    radius: 9
-
-                    color: modelData
-
-                    anchors.verticalCenter: parent.verticalCenter
-                    border.width: 0
-                }
-            }
-        }
-
-        // Theme wallpapers
+        // Wallpaper thumbnails
         ListView {
             id: wallpaperPicker
 
             width: parent.width
-            height: 75
+            height: 86
 
             orientation: ListView.Horizontal
             spacing: 12
             clip: true
-            interactive: true
 
             model: wallpaperModel
 
@@ -587,13 +320,8 @@ Item {
                     incrementCurrentIndex();
             }
 
-            Keys.onReturnPressed: {
-                applyCurrent();
-            }
-
-            Keys.onEnterPressed: {
-                applyCurrent();
-            }
+            Keys.onReturnPressed: applyCurrent()
+            Keys.onEnterPressed: applyCurrent()
 
             Keys.onEscapePressed: {
                 themes.returnToGallery();
@@ -604,16 +332,16 @@ Item {
                 required property url fileUrl
                 required property int index
 
-                width: 110
-                height: 75
+                width: 135
+                height: 86
 
                 property bool isCurrent: wallpaperPicker.currentIndex === index
 
                 ClippingRectangle {
                     anchors.centerIn: parent
 
-                    width: isCurrent ? 110 : 100
-                    height: isCurrent ? 75 : 67
+                    width: isCurrent ? 145 : 135
+                    height: isCurrent ? 86 : 76
 
                     radius: isCurrent ? 12 : 9
                     color: "#1b1b1b"
@@ -626,7 +354,7 @@ Item {
 
                         asynchronous: true
                         cache: true
-                        sourceSize.width: 240
+                        sourceSize.width: 300
                     }
 
                     Behavior on width {
@@ -662,6 +390,8 @@ Item {
                 MouseArea {
                     anchors.fill: parent
 
+                    cursorShape: Qt.PointingHandCursor
+
                     onClicked: {
                         wallpaperPicker.currentIndex = index;
                         themes.applyWallpaper(index);
@@ -670,7 +400,7 @@ Item {
             }
         }
 
-        // Wallpaper information
+        // Footer
         Row {
             width: parent.width
             height: 16
@@ -695,7 +425,7 @@ Item {
             Text {
                 anchors.verticalCenter: parent.verticalCenter
 
-                text: wallpaperModel.count > 0 ? (wallpaperPicker.currentIndex + 1) + " / " + wallpaperModel.count + "  ·  Enter to apply" : "0 wallpapers"
+                text: wallpaperModel.count > 0 ? (wallpaperPicker.currentIndex + 1) + "/" + wallpaperModel.count + "  ·  Enter to apply" : "0 wallpapers"
 
                 color: "#888888"
                 font.pixelSize: 9
@@ -703,10 +433,7 @@ Item {
         }
     }
 
-    // Transfer focus whenever the view changes
-    onDetailViewChanged: {
-        focusCurrentView();
-    }
+    onDetailViewChanged: focusCurrentView()
 
     onVisibleChanged: {
         if (visible)

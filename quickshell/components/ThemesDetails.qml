@@ -64,11 +64,7 @@ Item {
                 verticalAlignment: Text.AlignVCenter
                 horizontalAlignment: Text.AlignHCenter
             }
-        }
-
-        // Six-color palette
-        
-
+      }
         // Wallpaper thumbnails
         ListView {
             id: wallpaperPicker
@@ -120,7 +116,7 @@ Item {
                     height: isCurrent ? 75 : 67
 
                     radius: isCurrent ? 12 : 9
-                    color: "#1b1b1b"
+                    color: "red"
 
                     Image {
                         anchors.fill: parent

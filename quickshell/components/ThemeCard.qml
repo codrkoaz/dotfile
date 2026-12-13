@@ -1,10 +1,9 @@
-
 import QtQuick
 
 Item {
     id: card
 
-    width: 110
+    width: 135
     height: 86
 
     property var themeData
@@ -15,15 +14,34 @@ Item {
 
     Rectangle {
         anchors.centerIn: parent
-        width: card.selected ? 100 : 92
-        height: card.selected ? 82 : 74
+
+        width: card.selected ? 145 : 135
+        height: card.selected ? 86 : 76
+
         radius: card.selected ? 12 : 9
+
         color: "#202020"
+
         border.width: card.selected ? 1.5 : 1
         border.color: card.selected ? "#8ad7e8" : "#444444"
 
-        Behavior on width { NumberAnimation { duration: 100 } }
-        Behavior on height { NumberAnimation { duration: 100 } }
+        Behavior on width {
+            NumberAnimation {
+                duration: 100
+            }
+        }
+
+        Behavior on height {
+            NumberAnimation {
+                duration: 100
+            }
+        }
+
+        Behavior on height {
+            NumberAnimation {
+                duration: 100
+            }
+        }
 
         Column {
             anchors.centerIn: parent
@@ -38,6 +56,7 @@ Item {
 
                     Rectangle {
                         required property string modelData
+
                         width: 11
                         height: 11
                         radius: 6

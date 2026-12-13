@@ -14,29 +14,46 @@ Item {
     signal closePicker
 
     property var filteredThemes: themes.filter(theme => theme.name.toLowerCase().includes(searchText.trim().toLowerCase()))
+
     function focusGallery() {
         themeSearch.forceActiveFocus();
     }
+
     function filteredSelectedIndex() {
         if (currentIndex < 0 || currentIndex >= themes.length)
             return -1;
 
         const name = themes[currentIndex].name;
+
         return filteredThemes.findIndex(theme => theme.name === name);
+    }
+
+    function moveSelection(direction) {
+        if (filteredThemes.length === 0)
+            return;
+
+        let next = themePicker.currentIndex + direction;
+
+        if (next < 0 || next >= filteredThemes.length)
+            return;
+
+        themePicker.currentIndex = next;
     }
 
     Column {
         anchors.fill: parent
         anchors.leftMargin: 18
         anchors.rightMargin: 18
-        anchors.topMargin: 30
-        anchors.bottomMargin: 18
-        spacing: 10
+        anchors.topMargin: 22
+        anchors.bottomMargin: 14
+        spacing: 8
 
         Row {
             width: parent.width
             height: 22
             spacing: 8
+
+          
 
             TextField {
                 id: themeSearch
@@ -62,36 +79,34 @@ Item {
                 leftPadding: 9
                 rightPadding: 7
 
-                onTextChanged: gallery.searchText = text
+                onTextChanged: {
+                    gallery.searchText = text;
 
-                Keys.onDownPressed: {
-                    if (gallery.filteredThemes.length > 0)
-                        themePicker.forceActiveFocus();
+                    themePicker.currentIndex = gallery.filteredSelectedIndex() >= 0 ? gallery.filteredSelectedIndex() : (gallery.filteredThemes.length > 0 ? 0 : -1);
                 }
 
                 Keys.onReturnPressed: {
                     if (gallery.filteredThemes.length > 0)
-                        gallery.themeSelected(0);
+                        gallery.themeSelected(themePicker.currentIndex);
                 }
 
                 Keys.onEnterPressed: {
                     if (gallery.filteredThemes.length > 0)
-                        gallery.themeSelected(0);
+                        gallery.themeSelected(themePicker.currentIndex);
                 }
 
                 Keys.onEscapePressed: gallery.closePicker()
             }
 
-            Item {
-                width: parent.width - 250
-                height: 1
-            }
-
             Text {
                 text: (themePicker.currentIndex + 1) + " / " + gallery.filteredThemes.length
+
                 color: "#888888"
                 font.pixelSize: 9
+
                 anchors.verticalCenter: parent.verticalCenter
+                anchors.right: parent.right
+                anchors.rightMargin: 4
             }
         }
 
@@ -102,17 +117,15 @@ Item {
             height: 86
 
             orientation: ListView.Horizontal
-            spacing: 10
+            spacing: 12
             clip: true
 
             model: gallery.filteredThemes
 
-            focus: true
+            focus: false
+            keyNavigationEnabled: false
 
-            currentIndex: {
-                const selected = gallery.filteredSelectedIndex();
-                return selected >= 0 ? selected : (count > 0 ? 0 : -1);
-            }
+            currentIndex: count > 0 ? 0 : -1
 
             delegate: ThemeCard {
                 required property var modelData
@@ -123,42 +136,37 @@ Item {
 
                 selected: gallery.currentIndex >= 0 && gallery.currentIndex < gallery.themes.length && gallery.themes[gallery.currentIndex].name === modelData.name
 
-                onActivated: index => gallery.themeSelected(index)
+                onActivated: index => {
+                    themePicker.currentIndex = index;
+                    gallery.themeSelected(index);
+                }
             }
 
             Keys.onLeftPressed: {
-                if (currentIndex > 0) {
-                    currentIndex--;
-                    gallery.currentIndex = gallery.themes.findIndex(theme => theme.name === gallery.filteredThemes[currentIndex].name);
-                }
+                gallery.moveSelection(-1);
             }
 
             Keys.onRightPressed: {
-                if (currentIndex < count - 1) {
-                    currentIndex++;
-                    gallery.currentIndex = gallery.themes.findIndex(theme => theme.name === gallery.filteredThemes[currentIndex].name);
-                }
+                gallery.moveSelection(1);
             }
 
             Keys.onReturnPressed: {
-                gallery.themeSelected(gallery.currentIndex);
+                if (currentIndex >= 0)
+                    gallery.themeSelected(currentIndex);
             }
 
             Keys.onEnterPressed: {
-                gallery.themeSelected(gallery.currentIndex);
+                if (currentIndex >= 0)
+                    gallery.themeSelected(currentIndex);
+            }
+
+            Keys.onEscapePressed: {
+                themeSearch.forceActiveFocus();
             }
         }
-
-        Row {
-            width: parent.width
-            height: 16
-
-            Text {
-                anchors.verticalCenter: parent.verticalCenter
-                text: gallery.currentIndex >= 0 && gallery.currentIndex < gallery.themes.length ? gallery.themes[gallery.currentIndex].name : ""
-
-                color: "#888888"
-                font.pixelSize: 9
+        Keys.onDownPressed: {
+            if (gallery.filteredThemes.length > 0) {
+                themePicker.forceActiveFocus();
             }
         }
     }

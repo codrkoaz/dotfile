@@ -11,15 +11,13 @@ PanelWindow {
 
     anchors.top: true
 
-    margins {
-        top: -7
-    }
+   margins.top: -8
 
     exclusionMode: ExclusionMode.Normal
-    exclusiveZone: 35
+    exclusiveZone: 40
 
     implicitWidth: 580
-    implicitHeight: 380
+    implicitHeight: 400
 
     color: "transparent"
 
@@ -67,15 +65,15 @@ PanelWindow {
         property bool pickerOpen: pickerMode !== ""
         property bool osdVisible: false
 
-        property color selectedThemeColor: "#2E3440"
+        property color selectedThemeColor: "red"
         property string selectedThemeName: "Nord"
         property string selectedThemeFolder: "nord"
 
         property bool expanded: hover.hovered || launcherOpen || pickerOpen || osdVisible
 
-        width: launcherOpen ? 380 : pickerOpen ? 540 : osdVisible ? 320 : hover.hovered ? 530 : 68
+        width: launcherOpen ? 380 : pickerOpen ? 540 : osdVisible ? 320 : hover.hovered ? 530 : 65
 
-        height: launcherOpen ? 300 : pickerOpen ? 190 : osdVisible ? 68 : hover.hovered ? 180 : 30
+        height: launcherOpen ? 280 : pickerOpen ? 190 : osdVisible ? 68 : hover.hovered ? 180 : 30
 
         cornerRadius: expanded ? 30 : height / 2
 
