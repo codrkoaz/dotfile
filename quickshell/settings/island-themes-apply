@@ -1,0 +1,54 @@
+#!/usr/bin/env bash
+
+set -euo pipefail
+
+THEME="${1:-}"
+
+case "$THEME" in
+    Nord)
+        ACTIVE1="88C0D0"
+        ACTIVE2="81A1C1"
+        INACTIVE="3B4252"
+        ;;
+    "Rosé Pine")
+        ACTIVE1="EB6F92"
+        ACTIVE2="C4A7E7"
+        INACTIVE="2A273F"
+        ;;
+    Horizon)
+        ACTIVE1="E95378"
+        ACTIVE2="B877DB"
+        INACTIVE="2E303E"
+        ;;
+    Nightfox)
+        ACTIVE1="719CD6"
+        ACTIVE2="9D79D6"
+        INACTIVE="192330"
+        ;;
+    Noctis)
+        ACTIVE1="49E9A6"
+        ACTIVE2="16A3B6"
+        INACTIVE="052529"
+        ;;
+    *)
+        echo "Unknown theme: $THEME"
+        exit 1
+        ;;
+esac
+
+hyprctl eval "hl.config({
+    general = {
+        col = {
+            active_border = {
+                colors = {
+                    \"rgba(${ACTIVE1}FF)\",
+                    \"rgba(${ACTIVE2}FF)\"
+                },
+                angle = 45
+            },
+            inactive_border = \"rgba(${INACTIVE}FF)\"
+        }
+    }
+})"
+
+echo "$THEME desktop borders applied."

@@ -83,6 +83,7 @@ Item {
         detailView = true;
 
         saveTheme.running = true;
+        desktopThemeSetter.running = true;
 
         focusCurrentView();
     }
@@ -149,6 +150,8 @@ Item {
                 const selected = themes.themeList[index];
 
                 themes.themeSelected(selected.name, selected.background, selected.folder);
+
+                desktopThemeSetter.running = true;
             }
 
             themes.loadingSavedTheme = false;
@@ -164,6 +167,14 @@ Item {
         running: false
     }
 
+    // Apply desktop theme
+    Process {
+        id: desktopThemeSetter
+
+        command: ["bash", Quickshell.shellDir + "/settings/island-themes-apply", themes.selectedTheme.name]
+
+        running: false
+    }
     // Apply wallpaper
     Process {
         id: wallpaperSetter
