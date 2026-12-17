@@ -16,7 +16,7 @@ Item {
     property var filteredThemes: themes.filter(theme => theme.name.toLowerCase().includes(searchText.trim().toLowerCase()))
 
     function focusGallery() {
-        themeSearch.forceActiveFocus();
+        themePicker.forceActiveFocus();
     }
 
     function filteredSelectedIndex() {
@@ -38,6 +38,9 @@ Item {
             return;
 
         themePicker.currentIndex = next;
+
+        const selectedTheme = filteredThemes[next];
+        gallery.currentIndex = themes.findIndex(theme => theme.name === selectedTheme.name);
     }
 
     Column {
@@ -52,8 +55,6 @@ Item {
             width: parent.width
             height: 22
             spacing: 8
-
-          
 
             TextField {
                 id: themeSearch
@@ -84,7 +85,13 @@ Item {
 
                     themePicker.currentIndex = gallery.filteredSelectedIndex() >= 0 ? gallery.filteredSelectedIndex() : (gallery.filteredThemes.length > 0 ? 0 : -1);
                 }
+                Keys.onLeftPressed: {
+                    gallery.moveSelection(-1);
+                }
 
+                Keys.onRightPressed: {
+                    gallery.moveSelection(1);
+                }
                 Keys.onReturnPressed: {
                     if (gallery.filteredThemes.length > 0)
                         gallery.themeSelected(themePicker.currentIndex);
@@ -169,7 +176,8 @@ Item {
                 themePicker.forceActiveFocus();
             }
         }
+        Component.onCompleted: themeSearch.forceActiveFocus()
     }
 
-    Component.onCompleted: themeSearch.forceActiveFocus()
+    Component.onCompleted: themePicker.forceActiveFocus()
 }

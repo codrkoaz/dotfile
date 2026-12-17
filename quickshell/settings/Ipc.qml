@@ -1,3 +1,4 @@
+
 import Quickshell
 import Quickshell.Io
 import QtQuick
@@ -7,16 +8,31 @@ Item {
 
     signal openWallpapers
     signal openThemes
+    signal showVolume
+    signal showMute
+    signal showBrightness
 
     IpcHandler {
         target: "island"
 
-        function openWallpapers() {
+        function openWallpapers(): void {
             ipc.openWallpapers();
         }
 
-        function openThemes() {
+        function openThemes(): void {
             ipc.openThemes();
+        }
+
+        function showVolume(): void {
+            ipc.showVolume();
+        }
+
+        function showMute(): void {
+            ipc.showMute();
+        }
+
+        function showBrightness(): void {
+            ipc.showBrightness();
         }
     }
 }

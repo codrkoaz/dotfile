@@ -5,13 +5,16 @@ import Quickshell.Wayland
 import QtQuick
 import "../components"
 import "../settings"
+import "../widgets"
 
 PanelWindow {
     id: panelWindow
 
-    anchors.top: true
-
-   margins.top: -8
+    anchors {
+        top: true
+        left: true
+        right: true
+    }
 
     exclusionMode: ExclusionMode.Normal
     exclusiveZone: 40
@@ -33,13 +36,26 @@ PanelWindow {
         onOpenThemes: {
             pill.pickerMode = "themes";
         }
+
+        onShowVolume: {
+            volumeWidget.showNormalVolume();
+            pill.showOsd("volume");
+        }
+
+        onShowMute: {
+            volumeWidget.showMuteOnly();
+            pill.showOsd("volume");
+        }
+
+        onShowBrightness: {
+            pill.showOsd("brightness");
+        }
     }
 
     WlrLayershell.keyboardFocus: pill.pickerOpen ? WlrKeyboardFocus.Exclusive : WlrKeyboardFocus.None
 
     Timer {
         id: grabDelay
-
         interval: 60
         repeat: false
         running: pill.pickerOpen
@@ -59,11 +75,16 @@ PanelWindow {
 
         anchors.horizontalCenter: parent.horizontalCenter
         anchors.top: parent.top
+        anchors.topMargin: 15
 
         property bool launcherOpen: false
         property string pickerMode: ""
         property bool pickerOpen: pickerMode !== ""
+
         property bool osdVisible: false
+        property bool osdMuted: false
+        property string osdType: ""
+        property int osdValue: 0
 
         property color selectedThemeColor: "red"
         property string selectedThemeName: "Nord"
@@ -71,15 +92,53 @@ PanelWindow {
 
         property bool expanded: hover.hovered || launcherOpen || pickerOpen || osdVisible
 
-        width: launcherOpen ? 380 : pickerOpen ? 540 : osdVisible ? 320 : hover.hovered ? 530 : 65
+        width: launcherOpen ? 380 : pickerOpen ? 600 : osdVisible ? 170 : hover.hovered ? 600 : 65
 
-        height: launcherOpen ? 280 : pickerOpen ? 190 : osdVisible ? 68 : hover.hovered ? 180 : 30
+        height: launcherOpen ? 280 : pickerOpen ? 190 : osdVisible ? 32 : hover.hovered ? 180 : 30
 
         cornerRadius: expanded ? 30 : height / 2
 
         backgroundColor: "black"
-
         clip: true
+
+        function showOsd(type) {
+            osdType = type;
+            osdVisible = true;
+
+            if (type === "brightness")
+                brightnessReader.running = true;
+
+            osdTimer.restart();
+        }
+
+        Timer {
+            id: osdTimer
+            interval: 2000
+            repeat: false
+
+            onTriggered: {
+                pill.osdVisible = false;
+                pill.osdType = "";
+            }
+        }
+
+        Process {
+            id: brightnessReader
+
+            command: ["brightnessctl", "-m"]
+            running: false
+
+            stdout: StdioCollector {
+                id: brightnessOutput
+            }
+
+            onExited: {
+                const match = brightnessOutput.text.match(/,(\d+)%/);
+
+                if (match)
+                    pill.osdValue = Number(match[1]);
+            }
+        }
 
         Behavior on width {
             NumberAnimation {
@@ -90,8 +149,8 @@ PanelWindow {
 
         Behavior on height {
             NumberAnimation {
-                duration: 200
-                easing.type: Easing.OutCubic
+                duration: 250
+                easing.type: Easing.OutBack
             }
         }
 
@@ -117,10 +176,25 @@ PanelWindow {
             }
         }
 
+        VolumeWidget {
+            id: volumeWidget
+
+            anchors.centerIn: parent
+            visible: pill.osdVisible && pill.osdType === "volume"
+            z: 20
+        }
+
+        BrightnessWidget {
+            anchors.centerIn: parent
+            value: pill.osdValue
+            visible: pill.osdVisible && pill.osdType === "brightness"
+            z: 20
+        }
+
         IslandContent {
             anchors.fill: parent
             expanded: pill.expanded
-            visible: pill.pickerMode === ""
+            visible: pill.pickerMode === "" && !pill.osdVisible
         }
 
         Themes {
