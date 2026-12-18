@@ -1,8 +1,7 @@
-
 import QtQuick
-import Quickshell.Widgets
+import Quickshell
+import Quickshell.Io
 import "../settings"
-import "../widgets"
 
 Row {
     id: brightnessWidget
@@ -13,24 +12,59 @@ Row {
     height: 20
     spacing: 8
 
-    IconImage {
-        width: 18
-        height: 18
-        anchors.verticalCenter: arent.verticalCenter
-        source: "image://icon/display-brightness"
+    Process {
+        id: brightnessReader
+
+        command: ["brightnessctl", "-m"]
+        running: true
+
+        stdout: StdioCollector {
+            id: brightnessOutput
+        }
+
+        onExited: {
+            const match = brightnessOutput.text.match(/,(\d+)%/);
+
+            if (match)
+                brightnessWidget.value = Number(match[1]);
+        }
     }
 
+    Timer {
+        interval: 300
+        repeat: true
+        running: true
+
+        onTriggered: {
+            if (!brightnessReader.running)
+                brightnessReader.running = true;
+        }
+    }
+
+    // BRIGHTNESS ICON
+    Image {
+        id: brightnessIcon
+
+        width: 18
+        height: 18
+        anchors.verticalCenter: parent.verticalCenter
+
+        source: Qt.resolvedUrl("../assets/icons/brightness-high-symbolic.svg")
+        fillMode: Image.PreserveAspectFit
+        visible: true
+    }
+
+    // BRIGHTNESS BAR
     Rectangle {
         width: 75
         height: 4
         radius: 2
         anchors.verticalCenter: parent.verticalCenter
         color: Colors.surface
+        clip: true
 
         Rectangle {
-            width: parent.width
-                * Math.max(0, Math.min(100, brightnessWidget.value)) / 100
-
+            width: parent.width * brightnessWidget.value / 100
             height: parent.height
             radius: 2
             color: Colors.accent
@@ -38,19 +72,21 @@ Row {
             Behavior on width {
                 NumberAnimation {
                     duration: 150
+                    easing.type: Easing.OutCubic
                 }
             }
         }
     }
 
+    // PERCENTAGE
     Text {
         width: 30
         height: 20
 
         text: brightnessWidget.value + "%"
+
         color: Colors.foreground
         font.pixelSize: 10
-
         horizontalAlignment: Text.AlignRight
         verticalAlignment: Text.AlignVCenter
     }
