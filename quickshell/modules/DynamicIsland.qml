@@ -84,7 +84,6 @@ PanelWindow {
         property bool osdVisible: false
         property bool osdMuted: false
         property string osdType: ""
-        property int osdValue: 0
 
         property color selectedThemeColor: "red"
         property string selectedThemeName: "Nord"
@@ -92,10 +91,8 @@ PanelWindow {
 
         property bool expanded: hover.hovered || launcherOpen || pickerOpen || osdVisible
 
-        width: launcherOpen ? 380 : pickerOpen ? 600 : osdVisible ? 170 : hover.hovered ? 600 : 65
-
-        height: launcherOpen ? 280 : pickerOpen ? 190 : osdVisible ? 32 : hover.hovered ? 180 : 30
-
+        width: launcherOpen ? 380 : pickerOpen ? 600 : osdVisible && osdType === "volume" && volumeWidget.muteOnly ? 65 : osdVisible ? 170 : hover.hovered ? 600 : 65
+        height: launcherOpen ? 280 : pickerOpen ? 190 : osdVisible && osdType === "volume" && volumeWidget.muteOnly ? 30 : osdVisible ? 32 : hover.hovered ? 180 : 30
         cornerRadius: expanded ? 30 : height / 2
 
         backgroundColor: "black"
@@ -104,10 +101,6 @@ PanelWindow {
         function showOsd(type) {
             osdType = type;
             osdVisible = true;
-
-            if (type === "brightness")
-                brightnessReader.running = true;
-
             osdTimer.restart();
         }
 
@@ -119,24 +112,6 @@ PanelWindow {
             onTriggered: {
                 pill.osdVisible = false;
                 pill.osdType = "";
-            }
-        }
-
-        Process {
-            id: brightnessReader
-
-            command: ["brightnessctl", "-m"]
-            running: false
-
-            stdout: StdioCollector {
-                id: brightnessOutput
-            }
-
-            onExited: {
-                const match = brightnessOutput.text.match(/,(\d+)%/);
-
-                if (match)
-                    pill.osdValue = Number(match[1]);
             }
         }
 
@@ -186,7 +161,6 @@ PanelWindow {
 
         BrightnessWidget {
             anchors.centerIn: parent
-            value: pill.osdValue
             visible: pill.osdVisible && pill.osdType === "brightness"
             z: 20
         }

@@ -11,14 +11,14 @@ Row {
     property bool muted: false
     property bool muteOnly: false
 
-    width: muteOnly ? 18 : 139
-    height: 20
+    width: muteOnly ? 65 : 139
+    height: 30
     spacing: muteOnly ? 0 : 8
     clip: true
 
     Behavior on width {
         NumberAnimation {
-            duration: 250
+            duration: 200
             easing.type: Easing.OutCubic
         }
     }
@@ -72,45 +72,56 @@ Row {
         }
     }
 
-    // ICONS
-    Item {
-        width: 18
-        height: 18
-        anchors.verticalCenter: parent.verticalCenter
+// ICONS
+Item {
+    width: volumeWidget.muteOnly ? 65 : 18
+    height: 30
 
-        Image {
-            anchors.fill: parent
-            source: Qt.resolvedUrl("../assets/icons/audio-volume-muted-symbolic.svg")
-            visible: volumeWidget.muteOnly
-            fillMode: Image.PreserveAspectFit
-        }
-
-        Image {
-            anchors.fill: parent
-            source: Qt.resolvedUrl("../assets/icons/audio-volume-low-symbolic.svg")
-            visible: !volumeWidget.muteOnly &&
-                     volumeWidget.value <= 30
-            fillMode: Image.PreserveAspectFit
-        }
-
-        Image {
-            anchors.fill: parent
-            source: Qt.resolvedUrl("../assets/icons/audio-volume-medium-symbolic.svg")
-            visible: !volumeWidget.muteOnly &&
-                     volumeWidget.value > 30 &&
-                     volumeWidget.value <= 65
-            fillMode: Image.PreserveAspectFit
-        }
-
-        Image {
-            anchors.fill: parent
-            source: Qt.resolvedUrl("../assets/icons/audio-volume-high-symbolic.svg")
-            visible: !volumeWidget.muteOnly &&
-                     volumeWidget.value > 65
-            fillMode: Image.PreserveAspectFit
+    Behavior on width {
+        NumberAnimation {
+            duration: 150
+            easing.type: Easing.OutCubic
         }
     }
 
+    Image {
+        width: 18
+        height: 18
+        anchors.centerIn: parent
+        source: Qt.resolvedUrl("../assets/icons/audio-volume-muted-symbolic.svg")
+        visible: volumeWidget.muteOnly
+        fillMode: Image.PreserveAspectFit
+    }
+
+    Image {
+        width: 18
+        height: 18
+        anchors.centerIn: parent
+        source: Qt.resolvedUrl("../assets/icons/audio-volume-low-symbolic.svg")
+        visible: !volumeWidget.muteOnly && volumeWidget.value <= 30
+        fillMode: Image.PreserveAspectFit
+    }
+
+    Image {
+        width: 18
+        height: 18
+        anchors.centerIn: parent
+        source: Qt.resolvedUrl("../assets/icons/audio-volume-medium-symbolic.svg")
+        visible: !volumeWidget.muteOnly &&
+                 volumeWidget.value > 30 &&
+                 volumeWidget.value <= 65
+        fillMode: Image.PreserveAspectFit
+    }
+
+    Image {
+        width: 18
+        height: 18
+        anchors.centerIn: parent
+        source: Qt.resolvedUrl("../assets/icons/audio-volume-high-symbolic.svg")
+        visible: !volumeWidget.muteOnly && volumeWidget.value > 65
+        fillMode: Image.PreserveAspectFit
+    }
+}
     // VOLUME BAR
     Rectangle {
         width: volumeWidget.muteOnly ? 0 : 75
@@ -123,7 +134,7 @@ Row {
 
         Behavior on width {
             NumberAnimation {
-                duration: 250
+                duration: 10
                 easing.type: Easing.OutCubic
             }
         }

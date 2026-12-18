@@ -1,4 +1,3 @@
-
 ---------------------
 ---- MY PROGRAMS ----
 ---------------------
@@ -33,13 +32,9 @@ hl.bind(mainMod .. " + Y", hl.dsp.exec_cmd("/home/koaz/.config/waybar/scripts/la
 hl.bind(mainMod .. " + J", hl.dsp.layout("togglesplit")) -- dwindle only
 
 -- Alt Keybinds to open wallpapers & themes
-hl.bind("ALT + W", hl.dsp.exec_cmd(
-  "qs -p /home/koaz/Dev/dotfile/quickshell/shell.qml ipc call island openWallpapers"
-))
+hl.bind("ALT + W", hl.dsp.exec_cmd("qs -p /home/koaz/Dev/dotfile/quickshell/shell.qml ipc call island openWallpapers"))
 
-hl.bind("ALT + T", hl.dsp.exec_cmd(
-  "qs -p /home/koaz/Dev/dotfile/quickshell/shell.qml ipc call island openThemes"
-))
+hl.bind("ALT + T", hl.dsp.exec_cmd("qs -p /home/koaz/Dev/dotfile/quickshell/shell.qml ipc call island openThemes"))
 
 -- hl.bind("ALT + W", hl.dsp.exec_cmd("qs ipc call island openWallpapers"))
 
@@ -97,20 +92,22 @@ hl.bind("XF86AudioMute", hl.dsp.exec_cmd(
 })
 
 -- Microphone mute
-hl.bind("XF86AudioMicMute", hl.dsp.exec_cmd(
-  "wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"
-), {
+hl.bind("XF86AudioMicMute", hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"), {
   locked = true,
   repeating = true
 })
 
 -- Brightness controls
-hl.bind("XF86MonBrightnessUp", hl.dsp.exec_cmd("brightnessctl -e4 -n2 set 5%+"), {
+hl.bind("XF86MonBrightnessUp", hl.dsp.exec_cmd(
+  "brightnessctl -e4 -n2 set 5%+ && qs -p /home/koaz/Dev/dotfile/quickshell/shell.qml ipc call island showBrightness"
+), {
   locked = true,
   repeating = true
 })
 
-hl.bind("XF86MonBrightnessDown", hl.dsp.exec_cmd("brightnessctl -e4 -n2 set 5%-"), {
+hl.bind("XF86MonBrightnessDown", hl.dsp.exec_cmd(
+  "brightnessctl -e4 -n2 set 5%- && qs -p /home/koaz/Dev/dotfile/quickshell/shell.qml ipc call island showBrightness"
+), {
   locked = true,
   repeating = true
 })
