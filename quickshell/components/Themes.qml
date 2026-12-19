@@ -26,34 +26,63 @@ Item {
             name: "Nord",
             folder: "nord",
             background: "#2E3440",
-            colors: ["#2E3440", "#3B4252", "#434C5E", "#88C0D0", "#81A1C1", "#A3BE8C"]
+            surface: "#3B4252",
+            accent: "#D8DEE9",
+            foreground: "#ECEFF4",
+            muted: "#4C566A",
+            colors: ["#2E3440", "#3B4252", "#434C5E", "#D8DEE9", "#E5E9F0", "#ECEFF4"]
         },
         {
             name: "Rosé Pine",
             folder: "rose-pine",
-            background: "#232136",
-            colors: ["#232136", "#2A273F", "#6E6A86", "#EB6F92", "#F6C177", "#C4A7E7"]
+            background: "#E3E1E6",
+            surface: "#595269",
+            accent: "#B781D1",
+            foreground: "#312441",
+            muted: "#9893A5",
+            colors: ["#E3E1E6", "#595269", "#B781D1", "#C26774", "#312441", "#9893A5"]
         },
         {
-            name: "Horizon",
-            folder: "horizon",
-            background: "#1C1E26",
-            colors: ["#1C1E26", "#2E303E", "#E95378", "#B877DB", "#FAB795", "#25B0BC"]
+            name: "Everforest",
+            folder: "everforest",
+            background: "#333C43",
+            surface: "#3A454A",
+            accent: "#A7C080",
+            foreground: "#D3C6AA",
+            muted: "#83C092",
+            colors: ["#333C43", "#3A454A", "#D3C6AA", "#A7C080", "#83C092", "#7FBBB3"]
         },
         {
-            name: "Nightfox",
-            folder: "nightfox",
-            background: "#192330",
-            colors: ["#192330", "#CDCECF", "#719CD6", "#C94F6D", "#81B29A", "#9D79D6"]
+            name: "Anime",
+            folder: "anime",
+            background: "#17152B",
+            surface: "#29244A",
+            accent: "#B58CFF",
+            foreground: "#FFD6A5",
+            muted: "#72DDF7",
+            colors: ["#17152B", "#29244A", "#FF8FB1", "#B58CFF", "#72DDF7", "#FFD6A5"]
         },
         {
-            name: "Noctis",
-            folder: "noctis",
-            background: "#052529",
-            colors: ["#052529", "#B2CACD", "#DF769B", "#49E9A6", "#16A3B6", "#7060EB"]
+            name: "Gruvbox",
+            folder: "gruvbox-material",
+            background: "#282828",
+            surface: "#32302F",
+            accent: "#A9B665",
+            foreground: "#D8A657",
+            muted: "#EA6962",
+            colors: ["#282828", "#32302F", "#45403D", "#A9B665", "#D8A657", "#EA6962"]
+        },
+        {
+            name: "Catppuccin",
+            folder: "catppuccin",
+            background: "#1E1E2E",
+            surface: "#313244",
+            accent: "#B4BEFE",
+            foreground: "#F5C2E7",
+            muted: "#89B4FA",
+            colors: ["#1E1E2E", "#313244", "#45475A", "#B4BEFE", "#F5C2E7", "#89B4FA"]
         }
     ]
-
     property var filteredThemes: themeList.filter(theme => theme.name.toLowerCase().includes(searchText.trim().toLowerCase()))
 
     property var selectedTheme: currentIndex >= 0 && currentIndex < themeList.length ? themeList[currentIndex] : themeList[0]

@@ -85,7 +85,7 @@ PanelWindow {
         property bool osdMuted: false
         property string osdType: ""
 
-        property color selectedThemeColor: "red"
+        property color selectedThemeColor: Colors.background
         property string selectedThemeName: "Nord"
         property string selectedThemeFolder: "nord"
 
@@ -93,6 +93,7 @@ PanelWindow {
 
         width: launcherOpen ? 380 : pickerOpen ? 600 : osdVisible && osdType === "volume" && volumeWidget.muteOnly ? 65 : osdVisible ? 170 : hover.hovered ? 600 : 65
         height: launcherOpen ? 280 : pickerOpen ? 190 : osdVisible && osdType === "volume" && volumeWidget.muteOnly ? 30 : osdVisible ? 32 : hover.hovered ? 180 : 30
+
         cornerRadius: expanded ? 30 : height / 2
 
         backgroundColor: "black"
@@ -179,6 +180,7 @@ PanelWindow {
             onThemeSelected: (themeName, themeColor, themeFolder) => {
                 pill.selectedThemeName = themeName;
                 pill.selectedThemeFolder = themeFolder;
+                pill.selectedThemeColor = themeColor;
             }
 
             onClosePicker: {

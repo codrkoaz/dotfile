@@ -3,9 +3,17 @@ pragma Singleton
 import QtQuick
 
 QtObject {
-    readonly property color background: "#111111"
-    readonly property color surface: "#282C43"
-    readonly property color accent: "#7969A8"
-    readonly property color foreground: "#E4D8F0"
-    readonly property color muted: "#B29BCF"
+    property color background: "#2E3440"
+    property color surface: "#3B4252"
+    property color accent: "#D8DEE9"
+    property color foreground: "#ECEFF4"
+    property color muted: "#4C566A"
+
+    function applyTheme(theme) {
+        background = theme.background;
+        surface = theme.surface;
+        accent = theme.accent;
+        foreground = theme.foreground;
+        muted = theme.muted;
+    }
 }
