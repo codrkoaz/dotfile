@@ -1,3 +1,4 @@
+
 #!/usr/bin/env bash
 
 set -euo pipefail
@@ -10,26 +11,37 @@ case "$THEME" in
         ACTIVE2="81A1C1"
         INACTIVE="3B4252"
         ;;
+
     "Rosé Pine")
-        ACTIVE1="EB6F92"
+        ACTIVE1="B781D1"
         ACTIVE2="C4A7E7"
-        INACTIVE="2A273F"
+        INACTIVE="595269"
         ;;
-    Horizon)
-        ACTIVE1="E95378"
-        ACTIVE2="B877DB"
-        INACTIVE="2E303E"
+
+    Everforest)
+        ACTIVE1="A7C080"
+        ACTIVE2="7FBBB3"
+        INACTIVE="3A454A"
         ;;
-    Nightfox)
-        ACTIVE1="719CD6"
-        ACTIVE2="9D79D6"
-        INACTIVE="192330"
+
+    Anime)
+        ACTIVE1="B58CFF"
+        ACTIVE2="72DDF7"
+        INACTIVE="29244A"
         ;;
-    Noctis)
-        ACTIVE1="49E9A6"
-        ACTIVE2="16A3B6"
-        INACTIVE="052529"
+
+    Gruvbox)
+        ACTIVE1="A9B665"
+        ACTIVE2="D8A657"
+        INACTIVE="32302F"
         ;;
+
+    Catppuccin)
+        ACTIVE1="B4BEFE"
+        ACTIVE2="89B4FA"
+        INACTIVE="313244"
+        ;;
+
     *)
         echo "Unknown theme: $THEME"
         exit 1
