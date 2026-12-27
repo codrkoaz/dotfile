@@ -9,8 +9,8 @@ Item {
 
     signal closeRequested()
 
-    implicitWidth: 430
-    implicitHeight: 120
+    implicitWidth: 360
+    implicitHeight: 135
 
     property int holdDuration: 1200
     property string selectedAction: ""
@@ -23,66 +23,94 @@ Item {
     property color surfaceColor: Colors.surface
 
     function executeAction(action) {
+        console.log("POWER ACTION ACTIVATED:", action)
+
         switch (action) {
         case "Sleep":
             Quickshell.execDetached("systemctl suspend")
             break
+
         case "Log out":
             Quickshell.execDetached("hyprctl dispatch exit")
             break
+
         case "Lock":
-            Quickshell.execDetached("loginctl lock-session")
+            Quickshell.execDetached(
+                "sh -c 'if command -v hyprlock >/dev/null 2>&1; then exec hyprlock; elif command -v swaylock >/dev/null 2>&1; then exec swaylock; elif command -v gtklock >/dev/null 2>&1; then exec gtklock; else loginctl lock-session; fi'"
+            )
             break
+
         case "Reboot":
             Quickshell.execDetached("systemctl reboot")
             break
+
         case "Shut down":
             Quickshell.execDetached("systemctl poweroff")
+            break
+
+        default:
+            console.warn("Unknown power action:", action)
             break
         }
     }
 
     function beginHold(action) {
+        if (holdTimer.running)
+            return
+
         selectedAction = action
+        progress = 0
         statusText = "Keep holding to " + action.toLowerCase()
-        holdTimer.restart()
+
+        holdTimer.elapsed = 0
+        holdTimer.start()
     }
 
     function cancelHold() {
         holdTimer.stop()
+        holdTimer.elapsed = 0
+
         selectedAction = ""
-        statusText = "Hold an icon to confirm"
         progress = 0
+        statusText = "Hold an icon to confirm"
+    }
+
+    function completeHold() {
+        const action = selectedAction
+
+        holdTimer.stop()
+        holdTimer.elapsed = 0
+
+        progress = 1
+        statusText = "Executing " + action.toLowerCase()
+
+        console.log("POWER ACTION ACTIVATED:", action)
+
+        selectedAction = ""
+        progress = 0
+
+        executeAction(action)
     }
 
     Timer {
         id: holdTimer
+
         interval: 16
         repeat: true
+
         property int elapsed: 0
 
         onTriggered: {
             elapsed += interval
+
             powerMenu.progress = Math.min(
-                1, elapsed / powerMenu.holdDuration
+                1,
+                elapsed / powerMenu.holdDuration
             )
 
             if (elapsed >= powerMenu.holdDuration) {
-                stop()
-
-                const action = powerMenu.selectedAction
-
-                powerMenu.progress = 0
-                powerMenu.selectedAction = ""
-                powerMenu.statusText = "Hold an icon to confirm"
-
-                powerMenu.executeAction(action)
+                powerMenu.completeHold()
             }
-        }
-
-        onRunningChanged: {
-            if (running)
-                elapsed = 0
         }
     }
 
@@ -91,9 +119,8 @@ Item {
         spacing: 8
 
         Row {
-            width: 410
+            width: 340
             height: 72
-            anchors.horizontalCenter: parent.horizontalCenter
             spacing: 0
 
             Repeater {
@@ -123,7 +150,7 @@ Item {
                 delegate: Item {
                     required property var modelData
 
-                    width: 82
+                    width: 68
                     height: 72
 
                     Item {
@@ -137,6 +164,7 @@ Item {
 
                         Canvas {
                             id: progressRing
+
                             anchors.fill: parent
 
                             onPaint: {
@@ -163,7 +191,9 @@ Item {
 
                                     ctx.beginPath()
                                     ctx.arc(
-                                        c, c, r,
+                                        c,
+                                        c,
+                                        r,
                                         -Math.PI / 2,
                                         -Math.PI / 2 +
                                         Math.PI * 2 * powerMenu.progress
@@ -191,15 +221,18 @@ Item {
 
                         Rectangle {
                             anchors.centerIn: parent
+
                             width: 36
                             height: 36
                             radius: 18
+
                             color: powerMenu.surfaceColor
 
                             Image {
                                 id: iconImage
 
                                 anchors.centerIn: parent
+
                                 width: 20
                                 height: 20
 
@@ -211,6 +244,7 @@ Item {
 
                             MultiEffect {
                                 anchors.centerIn: parent
+
                                 width: 20
                                 height: 20
 
@@ -245,14 +279,15 @@ Item {
 
                         text: modelData.name
                         color: powerMenu.foregroundColor
-                        font.pixelSize: 10
+                        font.pixelSize: 9
                     }
                 }
             }
         }
 
         Text {
-            width: 410
+            width: 340
+
             horizontalAlignment: Text.AlignHCenter
 
             text: powerMenu.statusText

@@ -9,6 +9,7 @@ Item {
     signal openWallpapers
     signal openThemes
     signal openLauncher
+    signal openPowerMenu
     signal showVolume
     signal showMute
     signal showBrightness
@@ -26,6 +27,10 @@ Item {
 
         function openLauncher(): void {
             ipc.openLauncher();
+        }
+
+        function openPowerMenu(): void {
+            ipc.openPowerMenu();
         }
 
         function showVolume(): void {

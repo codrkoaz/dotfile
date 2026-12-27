@@ -26,13 +26,14 @@ hl.bind(
 hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(fileManager))
 hl.bind(mainMod .. " + V", hl.dsp.window.float({ action = "toggle" }))
 hl.bind(mainMod .. " + R", hl.dsp.exec_cmd(menu))
-
+-- hl.bind(mainMod .. " +  P", hl.dsp.exec_cmd(power))
 hl.bind(mainMod .. " + B", hl.dsp.exec_cmd("zen-browser"))
 hl.bind(mainMod .. " + P", hl.dsp.window.pseudo())
 hl.bind(mainMod .. " + Y", hl.dsp.exec_cmd("/home/koaz/.config/waybar/scripts/launch.sh"))
 hl.bind(mainMod .. " + J", hl.dsp.layout("togglesplit")) -- dwindle only
 
--- Dynamic Island App Launcher
+-- Dynamic Island Power Menu
+hl.bind("ALT + P", hl.dsp.exec_cmd("qs -p /home/koaz/Dev/dotfile/quickshell/shell.qml ipc call island openPowerMenu"))
 -- Dynamic Island App Launcher
 hl.bind(
   "ALT + SPACE", hl.dsp.exec_cmd("qs -p /home/koaz/Dev/dotfile/quickshell/shell.qml ipc call island openLauncher")

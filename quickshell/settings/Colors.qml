@@ -1,3 +1,4 @@
+
 pragma Singleton
 
 import QtQuick
@@ -10,10 +11,10 @@ QtObject {
     property color muted: "#4C566A"
 
     function applyTheme(theme) {
-        background = theme.background;
-        surface = theme.surface;
-        accent = theme.accent;
-        foreground = theme.foreground;
-        muted = theme.muted;
+        background = theme.background
+        surface = theme.surface
+        accent = theme.accent
+        foreground = theme.foreground
+        muted = theme.muted
     }
 }
