@@ -1,6 +1,8 @@
+
 import QtQuick
 import Quickshell
 import QtQuick.Effects
+import "../settings"
 
 Item {
     id: calendarArea
@@ -32,8 +34,11 @@ Item {
 
                 property var dayDate: {
                     const now = calendarClock.date;
-
-                    return new Date(now.getFullYear(), now.getMonth(), now.getDate() + index - 2);
+                    return new Date(
+                        now.getFullYear(),
+                        now.getMonth(),
+                        now.getDate() + index - 2
+                    );
                 }
 
                 property bool isToday: index === 2
@@ -59,7 +64,9 @@ Item {
                             duration: 250
                         }
                     }
+
                     layer.enabled: index !== 2
+
                     layer.effect: MultiEffect {
                         blurEnabled: true
                         blur: 0.8
@@ -70,7 +77,7 @@ Item {
                         anchors.horizontalCenter: parent.horizontalCenter
 
                         text: Qt.formatDateTime(dayDate, "ddd").toUpperCase()
-                        color: "white"
+                        color: Colors.foreground
 
                         font {
                             family: "SF Pro Display"
@@ -93,7 +100,9 @@ Item {
 
                             text: Qt.formatDateTime(dayDate, "d")
 
-                            color: isToday ? "red" : "#dddddd"
+                            color: isToday
+                                ? Colors.accent
+                                : Colors.muted
 
                             font {
                                 family: "SF Pro Display"

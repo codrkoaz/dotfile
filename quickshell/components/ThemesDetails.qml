@@ -1,5 +1,7 @@
+
 import QtQuick
 import Quickshell.Widgets
+import "../settings"
 
 Item {
     id: detail
@@ -40,7 +42,7 @@ Item {
                 Text {
                     anchors.centerIn: parent
                     text: "‹"
-                    color: "white"
+                    color: Colors.foreground
                     font.pixelSize: 10
                 }
 
@@ -57,14 +59,15 @@ Item {
 
                 text: detail.themeData ? detail.themeData.name : ""
 
-                color: "white"
+                color: Colors.foreground
                 font.pixelSize: 13
                 font.bold: true
 
                 verticalAlignment: Text.AlignVCenter
                 horizontalAlignment: Text.AlignHCenter
             }
-      }
+        }
+
         // Wallpaper thumbnails
         ListView {
             id: wallpaperPicker
@@ -116,7 +119,7 @@ Item {
                     height: isCurrent ? 75 : 67
 
                     radius: isCurrent ? 12 : 9
-                    color: "red"
+                    color: Colors.surface
 
                     Image {
                         anchors.fill: parent
@@ -146,7 +149,7 @@ Item {
                     width: 9
                     height: 9
                     radius: 5
-                    color: "#8ad7e8"
+                    color: Colors.accent
 
                     anchors.top: parent.top
                     anchors.right: parent.right
@@ -176,9 +179,13 @@ Item {
             Text {
                 anchors.verticalCenter: parent.verticalCenter
 
-                text: wallpaperPicker.currentItem ? wallpaperPicker.currentItem.fileName : detail.wallpaperModel && detail.wallpaperModel.count === 0 ? "No wallpapers in this theme folder" : ""
+                text: wallpaperPicker.currentItem
+                    ? wallpaperPicker.currentItem.fileName
+                    : detail.wallpaperModel && detail.wallpaperModel.count === 0
+                        ? "No wallpapers in this theme folder"
+                        : ""
 
-                color: "#888888"
+                color: Colors.muted
                 font.pixelSize: 9
                 elide: Text.ElideRight
                 width: 300
@@ -192,9 +199,13 @@ Item {
             Text {
                 anchors.verticalCenter: parent.verticalCenter
 
-                text: wallpaperPicker.count > 0 ? (wallpaperPicker.currentIndex + 1) + " / " + wallpaperPicker.count + "  ·  Enter to apply" : "0 wallpapers"
+                text: wallpaperPicker.count > 0
+                    ? (wallpaperPicker.currentIndex + 1)
+                        + " / " + wallpaperPicker.count
+                        + "  ·  Enter to apply"
+                    : "0 wallpapers"
 
-                color: "#888888"
+                color: Colors.muted
                 font.pixelSize: 9
             }
         }

@@ -52,6 +52,8 @@ Row {
         source: Qt.resolvedUrl("../assets/icons/brightness-high-symbolic.svg")
         fillMode: Image.PreserveAspectFit
         visible: true
+
+        // SVG uses currentColor replacement through ColorOverlay if needed.
     }
 
     // BRIGHTNESS BAR

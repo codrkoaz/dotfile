@@ -1,4 +1,6 @@
+
 import QtQuick
+import "../settings"
 
 Item {
     id: card
@@ -20,18 +22,12 @@ Item {
 
         radius: card.selected ? 12 : 9
 
-        color: "#202020"
+        color: Colors.surface
 
         border.width: card.selected ? 1.5 : 1
-        border.color: card.selected ? "#8ad7e8" : "#444444"
+        border.color: card.selected ? Colors.accent : Colors.muted
 
         Behavior on width {
-            NumberAnimation {
-                duration: 100
-            }
-        }
-
-        Behavior on height {
             NumberAnimation {
                 duration: 100
             }
@@ -68,9 +64,12 @@ Item {
 
             Text {
                 width: 100
+
                 text: card.themeData ? card.themeData.name : ""
-                color: "white"
+                color: Colors.foreground
+
                 font.pixelSize: 10
+
                 horizontalAlignment: Text.AlignHCenter
                 verticalAlignment: Text.AlignVCenter
                 elide: Text.ElideRight
@@ -80,20 +79,25 @@ Item {
 
     Rectangle {
         visible: card.selected
+
         width: 9
         height: 9
         radius: 5
-        color: "#8ad7e8"
+
+        color: Colors.accent
+
         anchors.top: parent.top
         anchors.right: parent.right
         anchors.topMargin: 4
         anchors.rightMargin: 4
+
         z: 2
     }
 
     MouseArea {
         anchors.fill: parent
         cursorShape: Qt.PointingHandCursor
+
         onClicked: card.activated(card.themeIndex)
     }
 }

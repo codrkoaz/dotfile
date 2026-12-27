@@ -1,3 +1,4 @@
+
 import Quickshell
 import Quickshell.Io
 import QtQuick
@@ -7,6 +8,7 @@ Item {
 
     signal openWallpapers
     signal openThemes
+    signal openLauncher
     signal showVolume
     signal showMute
     signal showBrightness
@@ -20,6 +22,10 @@ Item {
 
         function openThemes(): void {
             ipc.openThemes();
+        }
+
+        function openLauncher(): void {
+            ipc.openLauncher();
         }
 
         function showVolume(): void {

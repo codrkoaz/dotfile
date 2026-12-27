@@ -4,6 +4,7 @@ import Quickshell
 import Quickshell.Io
 import Quickshell.Widgets
 import Qt.labs.folderlistmodel
+import "../settings"
 
 Item {
     id: themes
@@ -107,6 +108,8 @@ Item {
 
         const selected = themeList[index];
 
+        Colors.applyTheme(selected);
+
         themeSelected(selected.name, selected.background, selected.folder);
 
         detailView = true;
@@ -178,7 +181,12 @@ Item {
 
                 const selected = themes.themeList[index];
 
+                Colors.applyTheme(selected);
+
                 themes.themeSelected(selected.name, selected.background, selected.folder);
+
+                // Restore matching Hyprland window borders
+                desktopThemeSetter.command = ["bash", Quickshell.shellDir + "/settings/island-themes-apply", selected.name];
 
                 desktopThemeSetter.running = true;
             }

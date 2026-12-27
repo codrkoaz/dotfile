@@ -1,6 +1,6 @@
-
 import QtQuick
 import Quickshell.Widgets
+import "../settings"
 
 Item {
     id: card
@@ -21,7 +21,7 @@ Item {
         height: card.selected ? 75 : 67
 
         radius: card.selected ? 12 : 9
-        color: "#1b1b1b"
+        color: Colors.surface
 
         Image {
             anchors.fill: parent
@@ -53,7 +53,7 @@ Item {
         width: 9
         height: 9
         radius: 5
-        color: "#8ad7e8"
+        color: Colors.accent
 
         anchors.top: parent.top
         anchors.right: parent.right

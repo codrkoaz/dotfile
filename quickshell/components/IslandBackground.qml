@@ -10,7 +10,7 @@ Rectangle {
     property real cornerRadius: 14
     radius: cornerRadius
 
-    property color backgroundColor: Colors.background
+    property color backgroundColor: "black"
     property real backgroundOpacity: 1
 
     color: Qt.rgba(backgroundColor.r, backgroundColor.g, backgroundColor.b, backgroundOpacity)

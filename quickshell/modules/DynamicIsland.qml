@@ -1,3 +1,4 @@
+
 import Quickshell
 import Quickshell.Io
 import Quickshell.Hyprland
@@ -10,6 +11,8 @@ import "../widgets"
 PanelWindow {
     id: panelWindow
 
+    property bool launcherOpen: false
+
     anchors {
         top: true
         left: true
@@ -20,7 +23,7 @@ PanelWindow {
     exclusiveZone: 40
 
     implicitWidth: 580
-    implicitHeight: 400
+    implicitHeight: 500
 
     color: "transparent"
 
@@ -35,6 +38,12 @@ PanelWindow {
 
         onOpenThemes: {
             pill.pickerMode = "themes";
+        }
+
+        onOpenLauncher: {
+            panelWindow.launcherOpen = !panelWindow.launcherOpen;
+            pill.pickerMode = "";
+            pill.osdVisible = false;
         }
 
         onShowVolume: {
@@ -52,21 +61,29 @@ PanelWindow {
         }
     }
 
-    WlrLayershell.keyboardFocus: pill.pickerOpen ? WlrKeyboardFocus.Exclusive : WlrKeyboardFocus.None
+    WlrLayershell.keyboardFocus:
+        (pill.pickerOpen || panelWindow.launcherOpen)
+        ? WlrKeyboardFocus.Exclusive
+        : WlrKeyboardFocus.None
 
     Timer {
         id: grabDelay
+
         interval: 60
         repeat: false
-        running: pill.pickerOpen
+        running: pill.pickerOpen || panelWindow.launcherOpen
     }
 
     HyprlandFocusGrab {
         windows: [panelWindow]
-        active: pill.pickerOpen && !grabDelay.running
+
+        active:
+            (pill.pickerOpen || panelWindow.launcherOpen)
+            && !grabDelay.running
 
         onCleared: {
             pill.pickerMode = "";
+            panelWindow.launcherOpen = false;
         }
     }
 
@@ -75,9 +92,8 @@ PanelWindow {
 
         anchors.horizontalCenter: parent.horizontalCenter
         anchors.top: parent.top
-        anchors.topMargin: 15
+        anchors.topMargin: 26
 
-        property bool launcherOpen: false
         property string pickerMode: ""
         property bool pickerOpen: pickerMode !== ""
 
@@ -89,12 +105,23 @@ PanelWindow {
         property string selectedThemeName: "Nord"
         property string selectedThemeFolder: "nord"
 
-        property bool expanded: hover.hovered || launcherOpen || pickerOpen || osdVisible
+        property bool expanded:
+            hover.hovered || pickerOpen || osdVisible || panelWindow.launcherOpen
 
-        width: launcherOpen ? 380 : pickerOpen ? 600 : osdVisible && osdType === "volume" && volumeWidget.muteOnly ? 65 : osdVisible ? 170 : hover.hovered ? 600 : 65
-        height: launcherOpen ? 280 : pickerOpen ? 190 : osdVisible && osdType === "volume" && volumeWidget.muteOnly ? 30 : osdVisible ? 32 : hover.hovered ? 180 : 30
+        width: panelWindow.launcherOpen ? 500 :
+               pickerOpen ? 600 :
+               osdVisible && osdType === "volume" && volumeWidget.muteOnly ? 65 :
+               osdVisible ? 170 :
+               hover.hovered ? 600 : 65
 
-        cornerRadius: expanded ? 30 : height / 2
+        height: panelWindow.launcherOpen ? 420 :
+                pickerOpen ? 190 :
+                osdVisible && osdType === "volume" && volumeWidget.muteOnly ? 30 :
+                osdVisible ? 32 :
+                hover.hovered ? 180 : 30
+
+        cornerRadius: panelWindow.launcherOpen ? 24 :
+                      expanded ? 30 : height / 2
 
         backgroundColor: "black"
         clip: true
@@ -107,6 +134,7 @@ PanelWindow {
 
         Timer {
             id: osdTimer
+
             interval: 2000
             repeat: false
 
@@ -130,9 +158,9 @@ PanelWindow {
             }
         }
 
-        Behavior on radius {
+        Behavior on cornerRadius {
             NumberAnimation {
-                duration: 100
+                duration: 200
                 easing.type: Easing.OutCubic
             }
         }
@@ -168,23 +196,42 @@ PanelWindow {
 
         IslandContent {
             anchors.fill: parent
+
             expanded: pill.expanded
-            visible: pill.pickerMode === "" && !pill.osdVisible
+
+            visible:
+                pill.pickerMode === ""
+                && !pill.osdVisible
+                && !panelWindow.launcherOpen
         }
 
         Themes {
             anchors.fill: parent
+
             visible: pill.pickerMode === "themes"
             z: 10
 
             onThemeSelected: (themeName, themeColor, themeFolder) => {
                 pill.selectedThemeName = themeName;
                 pill.selectedThemeFolder = themeFolder;
-                pill.selectedThemeColor = themeColor;
             }
 
             onClosePicker: {
                 pill.pickerMode = "";
+            }
+        }
+
+        Launcher {
+            id: launcher
+
+            anchors.fill: parent
+
+            open: panelWindow.launcherOpen
+            visible: panelWindow.launcherOpen
+            z: 30
+
+            onCloseRequested: {
+                panelWindow.launcherOpen = false;
             }
         }
     }

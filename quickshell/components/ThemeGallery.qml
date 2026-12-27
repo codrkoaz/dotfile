@@ -1,5 +1,7 @@
+
 import QtQuick
 import QtQuick.Controls
+import "../settings"
 
 Item {
     id: gallery
@@ -13,10 +15,14 @@ Item {
     signal themeSelected(int index)
     signal closePicker
 
-    property var filteredThemes: themes.filter(theme => theme.name.toLowerCase().includes(searchText.trim().toLowerCase()))
+    property var filteredThemes: themes.filter(
+        theme => theme.name.toLowerCase().includes(
+            searchText.trim().toLowerCase()
+        )
+    )
 
     function focusGallery() {
-        themePicker.forceActiveFocus();
+        themeSearch.forceActiveFocus();
     }
 
     function filteredSelectedIndex() {
@@ -40,7 +46,10 @@ Item {
         themePicker.currentIndex = next;
 
         const selectedTheme = filteredThemes[next];
-        gallery.currentIndex = themes.findIndex(theme => theme.name === selectedTheme.name);
+
+        gallery.currentIndex = themes.findIndex(
+            theme => theme.name === selectedTheme.name
+        );
     }
 
     Column {
@@ -65,14 +74,13 @@ Item {
                 placeholderText: "Search themes..."
                 text: gallery.searchText
 
-                color: "white"
-                placeholderTextColor: "#858585"
+                color: Colors.foreground
+                placeholderTextColor: Colors.muted
 
                 font.pixelSize: 11
                 verticalAlignment: TextInput.AlignVCenter
 
                 background: Rectangle {
-                    radius: 7
                     color: "transparent"
                     border.width: 0
                 }
@@ -83,22 +91,26 @@ Item {
                 onTextChanged: {
                     gallery.searchText = text;
 
-                    themePicker.currentIndex = gallery.filteredSelectedIndex() >= 0 ? gallery.filteredSelectedIndex() : (gallery.filteredThemes.length > 0 ? 0 : -1);
-                }
-                Keys.onLeftPressed: {
-                    gallery.moveSelection(-1);
+                    const selected = gallery.filteredSelectedIndex();
+
+                    themePicker.currentIndex =
+                        selected >= 0
+                        ? selected
+                        : (gallery.filteredThemes.length > 0 ? 0 : -1);
                 }
 
-                Keys.onRightPressed: {
-                    gallery.moveSelection(1);
-                }
-                Keys.onReturnPressed: {
+                Keys.onDownPressed: {
                     if (gallery.filteredThemes.length > 0)
+                        themePicker.forceActiveFocus();
+                }
+
+                Keys.onReturnPressed: {
+                    if (themePicker.currentIndex >= 0)
                         gallery.themeSelected(themePicker.currentIndex);
                 }
 
                 Keys.onEnterPressed: {
-                    if (gallery.filteredThemes.length > 0)
+                    if (themePicker.currentIndex >= 0)
                         gallery.themeSelected(themePicker.currentIndex);
                 }
 
@@ -106,9 +118,10 @@ Item {
             }
 
             Text {
-                text: (themePicker.currentIndex + 1) + " / " + gallery.filteredThemes.length
+                text: (themePicker.currentIndex + 1)
+                      + " / " + gallery.filteredThemes.length
 
-                color: "#888888"
+                color: Colors.muted
                 font.pixelSize: 9
 
                 anchors.verticalCenter: parent.verticalCenter
@@ -130,7 +143,7 @@ Item {
             model: gallery.filteredThemes
 
             focus: false
-            keyNavigationEnabled: false
+            keyNavigationEnabled: true
 
             currentIndex: count > 0 ? 0 : -1
 
@@ -141,7 +154,9 @@ Item {
                 themeData: modelData
                 themeIndex: index
 
-                selected: gallery.currentIndex >= 0 && gallery.currentIndex < gallery.themes.length && gallery.themes[gallery.currentIndex].name === modelData.name
+                selected: gallery.currentIndex >= 0
+                          && gallery.currentIndex < gallery.themes.length
+                          && gallery.themes[gallery.currentIndex].name === modelData.name
 
                 onActivated: index => {
                     themePicker.currentIndex = index;
@@ -149,13 +164,8 @@ Item {
                 }
             }
 
-            Keys.onLeftPressed: {
-                gallery.moveSelection(-1);
-            }
-
-            Keys.onRightPressed: {
-                gallery.moveSelection(1);
-            }
+            Keys.onLeftPressed: gallery.moveSelection(-1)
+            Keys.onRightPressed: gallery.moveSelection(1)
 
             Keys.onReturnPressed: {
                 if (currentIndex >= 0)
@@ -167,17 +177,9 @@ Item {
                     gallery.themeSelected(currentIndex);
             }
 
-            Keys.onEscapePressed: {
-                themeSearch.forceActiveFocus();
-            }
+            Keys.onEscapePressed: themeSearch.forceActiveFocus()
         }
-        Keys.onDownPressed: {
-            if (gallery.filteredThemes.length > 0) {
-                themePicker.forceActiveFocus();
-            }
-        }
-        Component.onCompleted: themeSearch.forceActiveFocus()
     }
 
-    Component.onCompleted: themePicker.forceActiveFocus()
+    Component.onCompleted: themeSearch.forceActiveFocus()
 }
