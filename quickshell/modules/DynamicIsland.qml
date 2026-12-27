@@ -1,4 +1,3 @@
-
 import Quickshell
 import Quickshell.Io
 import Quickshell.Hyprland
@@ -24,7 +23,7 @@ PanelWindow {
     exclusiveZone: 40
 
     implicitWidth: 580
-    implicitHeight:480
+    implicitHeight: 480
 
     color: "transparent"
 
@@ -72,6 +71,14 @@ PanelWindow {
             }
         }
 
+        onOpenPowerMenu: {
+            launcherCloseTimer.stop();
+            panelWindow.launcherOpen = false;
+            panelWindow.launcherVisible = false;
+            pill.osdVisible = false;
+            pill.pickerMode = "power";
+        }
+
         onShowVolume: {
             volumeWidget.showNormalVolume();
             pill.showOsd("volume");
@@ -87,10 +94,7 @@ PanelWindow {
         }
     }
 
-    WlrLayershell.keyboardFocus:
-        (pill.pickerOpen || panelWindow.launcherOpen)
-        ? WlrKeyboardFocus.Exclusive
-        : WlrKeyboardFocus.None
+    WlrLayershell.keyboardFocus: (pill.pickerOpen || panelWindow.launcherOpen) ? WlrKeyboardFocus.Exclusive : WlrKeyboardFocus.None
 
     Timer {
         id: grabDelay
@@ -103,9 +107,7 @@ PanelWindow {
     HyprlandFocusGrab {
         windows: [panelWindow]
 
-        active:
-            (pill.pickerOpen || panelWindow.launcherOpen)
-            && !grabDelay.running
+        active: (pill.pickerOpen || panelWindow.launcherOpen) && !grabDelay.running
 
         onCleared: {
             pill.pickerMode = "";
@@ -131,23 +133,12 @@ PanelWindow {
         property string selectedThemeName: "Nord"
         property string selectedThemeFolder: "nord"
 
-        property bool expanded:
-            hover.hovered || pickerOpen || osdVisible || panelWindow.launcherOpen
+        property bool expanded: hover.hovered || pickerOpen || osdVisible || panelWindow.launcherOpen
 
-        width: panelWindow.launcherOpen ? 500 :
-               pickerOpen ? 600 :
-               osdVisible && osdType === "volume" && volumeWidget.muteOnly ? 65 :
-               osdVisible ? 170 :
-               hover.hovered ? 600 : 65
+        width: panelWindow.launcherOpen ? 500 : pill.pickerMode === "power" ? 430 : pickerOpen ? 600 : osdVisible && osdType === "volume" && volumeWidget.muteOnly ? 65 : osdVisible ? 170 : hover.hovered ? 600 : 65
+        height: panelWindow.launcherOpen ? 420 : pill.pickerMode === "power" ? 135 : pickerOpen ? 190 : osdVisible && osdType === "volume" && volumeWidget.muteOnly ? 30 : osdVisible ? 32 : hover.hovered ? 180 : 30
 
-        height: panelWindow.launcherOpen ? 420 :
-                pickerOpen ? 190 :
-                osdVisible && osdType === "volume" && volumeWidget.muteOnly ? 30 :
-                osdVisible ? 32 :
-                hover.hovered ? 180 : 30
-
-        cornerRadius: panelWindow.launcherOpen ? 24 :
-                      expanded ? 30 : height / 2
+        cornerRadius: panelWindow.launcherOpen ? 24 : expanded ? 30 : height / 2
 
         backgroundColor: "black"
         clip: true
@@ -225,10 +216,7 @@ PanelWindow {
 
             expanded: pill.expanded
 
-            visible:
-                pill.pickerMode === ""
-                && !pill.osdVisible
-                && !panelWindow.launcherVisible
+            visible: pill.pickerMode === "" && !pill.osdVisible && !panelWindow.launcherVisible
         }
 
         Themes {
@@ -243,6 +231,17 @@ PanelWindow {
             }
 
             onClosePicker: {
+                pill.pickerMode = "";
+            }
+        }
+
+        PowerMenu {
+            anchors.fill: parent
+
+            visible: pill.pickerMode === "power"
+            z: 20
+
+            onCloseRequested: {
                 pill.pickerMode = "";
             }
         }
