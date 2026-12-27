@@ -5,8 +5,8 @@
 -- Refer to https://wiki.hypr.land/configuring/core/config-options/
 hl.config({
   general = {
-    gaps_in  = 3,
-    gaps_out = 10,
+    gaps_in  = 2,
+    gaps_out = 5,
 
     border_size = 1,
 
@@ -16,21 +16,21 @@ hl.config({
 },
 
     -- Set to true to enable resizing windows by clicking and dragging on borders and gaps
-    resize_on_border = true,
+    resize_on_border = false,
 
     -- Please see https://wiki.hypr.land/configuring/extra/tearing/ before you turn this on
     allow_tearing = false
   },
 
   decoration = {
-    rounding       = 16,
+    rounding       = 14,
     rounding_power = 7,
 
     dim_inactive = false,
     dim_strength = 0,
     -- Change transparency of focused and unfocused windows
-    active_opacity   = 1,
-    inactive_opacity = 0.99,
+    active_opacity   = 0.95,
+    inactive_opacity = 0.95,
 
     shadow = {
       enabled      = true,
@@ -43,7 +43,7 @@ hl.config({
       enabled  = true,
       size     = 20,
       passes   = 3,
-      vibrancy = 0.1696
+      vibrancy = 1
     }
   },
 

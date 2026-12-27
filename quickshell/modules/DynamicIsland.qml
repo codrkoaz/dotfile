@@ -12,6 +12,7 @@ PanelWindow {
     id: panelWindow
 
     property bool launcherOpen: false
+    property bool launcherVisible: false
 
     anchors {
         top: true
@@ -23,12 +24,31 @@ PanelWindow {
     exclusiveZone: 40
 
     implicitWidth: 580
-    implicitHeight: 500
+    implicitHeight:480
 
     color: "transparent"
 
     mask: Region {
         item: pill
+    }
+
+    function closeLauncher() {
+        if (!launcherVisible)
+            return;
+
+        launcherOpen = false;
+        launcherCloseTimer.restart();
+    }
+
+    Timer {
+        id: launcherCloseTimer
+
+        interval: 250
+        repeat: false
+
+        onTriggered: {
+            panelWindow.launcherVisible = false;
+        }
     }
 
     Ipc {
@@ -41,9 +61,15 @@ PanelWindow {
         }
 
         onOpenLauncher: {
-            panelWindow.launcherOpen = !panelWindow.launcherOpen;
-            pill.pickerMode = "";
-            pill.osdVisible = false;
+            if (panelWindow.launcherOpen) {
+                panelWindow.closeLauncher();
+            } else {
+                launcherCloseTimer.stop();
+                panelWindow.launcherVisible = true;
+                panelWindow.launcherOpen = true;
+                pill.pickerMode = "";
+                pill.osdVisible = false;
+            }
         }
 
         onShowVolume: {
@@ -83,7 +109,7 @@ PanelWindow {
 
         onCleared: {
             pill.pickerMode = "";
-            panelWindow.launcherOpen = false;
+            panelWindow.closeLauncher();
         }
     }
 
@@ -92,7 +118,7 @@ PanelWindow {
 
         anchors.horizontalCenter: parent.horizontalCenter
         anchors.top: parent.top
-        anchors.topMargin: 26
+        anchors.topMargin: 2
 
         property string pickerMode: ""
         property bool pickerOpen: pickerMode !== ""
@@ -160,8 +186,8 @@ PanelWindow {
 
         Behavior on cornerRadius {
             NumberAnimation {
-                duration: 200
-                easing.type: Easing.OutCubic
+                duration: 250
+                easing.type: Easing.OutBack
             }
         }
 
@@ -202,7 +228,7 @@ PanelWindow {
             visible:
                 pill.pickerMode === ""
                 && !pill.osdVisible
-                && !panelWindow.launcherOpen
+                && !panelWindow.launcherVisible
         }
 
         Themes {
@@ -227,11 +253,11 @@ PanelWindow {
             anchors.fill: parent
 
             open: panelWindow.launcherOpen
-            visible: panelWindow.launcherOpen
+            visible: panelWindow.launcherVisible
             z: 30
 
             onCloseRequested: {
-                panelWindow.launcherOpen = false;
+                panelWindow.closeLauncher();
             }
         }
     }

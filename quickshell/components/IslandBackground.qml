@@ -16,6 +16,9 @@ Rectangle {
     color: Qt.rgba(backgroundColor.r, backgroundColor.g, backgroundColor.b, backgroundOpacity)
 
     clip: true
+    HoverHandler {
+        id: hover
+    }
 
     property string pickerMode: ""
 }

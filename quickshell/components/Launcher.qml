@@ -1,4 +1,3 @@
-
 import Quickshell
 import Quickshell.Widgets
 import QtQuick
@@ -13,11 +12,7 @@ Item {
 
     signal closeRequested
 
-    visible: open
-
-    property var apps: DesktopEntries.applications.values
-        .filter(app => app.name.toLowerCase().includes(search.text.toLowerCase()))
-        .sort((a, b) => a.name.localeCompare(b.name))
+    property var apps: DesktopEntries.applications.values.filter(app => app.name.toLowerCase().includes(search.text.toLowerCase())).sort((a, b) => a.name.localeCompare(b.name))
 
     function launch(app) {
         app.execute();
@@ -95,9 +90,7 @@ Item {
                 height: 44
                 radius: 10
 
-                color: ListView.isCurrentItem
-                    ? "#2a2b36"
-                    : "transparent"
+                color: ListView.isCurrentItem ? "#2a2b36" : "transparent"
 
                 Row {
                     anchors.left: parent.left
@@ -107,10 +100,7 @@ Item {
 
                     IconImage {
                         implicitSize: 20
-                        source: Quickshell.iconPath(
-                            modelData.icon,
-                            "application-x-executable"
-                        )
+                        source: Quickshell.iconPath(modelData.icon, "application-x-executable")
                     }
 
                     Text {

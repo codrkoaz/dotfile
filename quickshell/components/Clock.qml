@@ -6,7 +6,7 @@ import "../settings"
 Text {
     id: clock
 
-    color: Colors.foreground
+    color: "white"
     font.pixelSize: 14
 
     SystemClock {

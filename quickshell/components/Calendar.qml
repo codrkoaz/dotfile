@@ -77,7 +77,7 @@ Item {
                         anchors.horizontalCenter: parent.horizontalCenter
 
                         text: Qt.formatDateTime(dayDate, "ddd").toUpperCase()
-                        color: Colors.foreground
+                        color: "white"
 
                         font {
                             family: "SF Pro Display"
@@ -101,7 +101,7 @@ Item {
                             text: Qt.formatDateTime(dayDate, "d")
 
                             color: isToday
-                                ? Colors.accent
+                                ? "red"
                                 : Colors.muted
 
                             font {
