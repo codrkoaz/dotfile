@@ -2,6 +2,7 @@
 import QtQuick
 import QtQuick.Effects
 import Quickshell
+import Quickshell.Io
 import "../settings"
 
 Item {
@@ -22,36 +23,54 @@ Item {
     property color mutedColor: Colors.muted
     property color surfaceColor: Colors.surface
 
+    Process {
+        id: powerActionProcess
+
+        command: ["sh", "-c", ""]
+
+        onExited: (exitCode, exitStatus) => {
+            console.log("Power action process exited:", exitCode, exitStatus)
+
+            if (exitCode !== 0) {
+                powerMenu.statusText = "Action failed - check terminal"
+                console.warn("Power action failed:", exitCode)
+            }
+        }
+    }
+
     function executeAction(action) {
-        console.log("POWER ACTION ACTIVATED:", action)
+        let command = ""
 
         switch (action) {
         case "Sleep":
-            Quickshell.execDetached("systemctl suspend")
+            command = "systemctl suspend"
             break
 
         case "Log out":
-            Quickshell.execDetached("hyprctl dispatch exit")
+            command = "hyprctl dispatch exit"
             break
 
         case "Lock":
-            Quickshell.execDetached(
-                "sh -c 'if command -v hyprlock >/dev/null 2>&1; then exec hyprlock; elif command -v swaylock >/dev/null 2>&1; then exec swaylock; elif command -v gtklock >/dev/null 2>&1; then exec gtklock; else loginctl lock-session; fi'"
-            )
+            command = "if command -v hyprlock >/dev/null 2>&1; then exec hyprlock; elif command -v swaylock >/dev/null 2>&1; then exec swaylock; elif command -v gtklock >/dev/null 2>&1; then exec gtklock; else loginctl lock-session; fi"
             break
 
         case "Reboot":
-            Quickshell.execDetached("systemctl reboot")
+            command = "systemctl reboot"
             break
 
         case "Shut down":
-            Quickshell.execDetached("systemctl poweroff")
+            command = "systemctl poweroff"
             break
 
         default:
             console.warn("Unknown power action:", action)
-            break
+            return
         }
+
+        console.log("POWER ACTION ACTIVATED:", action)
+
+        powerActionProcess.command = ["sh", "-c", command]
+        powerActionProcess.running = true
     }
 
     function beginHold(action) {
