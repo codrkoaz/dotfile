@@ -186,8 +186,6 @@ Item {
                 themes.themeSelected(selected.name, selected.background, selected.folder);
 
                 // Restore matching Hyprland window borders
-                desktopThemeSetter.command = ["bash", Quickshell.shellDir + "/settings/island-themes-apply", selected.name];
-
                 desktopThemeSetter.running = true;
             }
 

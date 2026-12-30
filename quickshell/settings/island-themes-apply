@@ -4,50 +4,52 @@
 set -euo pipefail
 
 THEME="${1:-}"
+FASTFETCH_CONFIG="$HOME/.config/fastfetch/config.jsonc"
 
 case "$THEME" in
     Nord)
         ACTIVE1="88C0D0"
         ACTIVE2="81A1C1"
         INACTIVE="3B4252"
+        KEY_COLOR="#88C0D0"
         ;;
-
     "Rosé Pine")
         ACTIVE1="B781D1"
         ACTIVE2="C4A7E7"
         INACTIVE="595269"
+        KEY_COLOR="#B781D1"
         ;;
-
     Everforest)
         ACTIVE1="A7C080"
         ACTIVE2="7FBBB3"
         INACTIVE="3A454A"
+        KEY_COLOR="#A7C080"
         ;;
-
     Anime)
         ACTIVE1="B58CFF"
         ACTIVE2="72DDF7"
         INACTIVE="29244A"
+        KEY_COLOR="#B58CFF"
         ;;
-
     Gruvbox)
         ACTIVE1="A9B665"
         ACTIVE2="D8A657"
         INACTIVE="32302F"
+        KEY_COLOR="#A9B665"
         ;;
-
     Catppuccin)
         ACTIVE1="B4BEFE"
         ACTIVE2="89B4FA"
         INACTIVE="313244"
+        KEY_COLOR="#B4BEFE"
         ;;
-
     *)
         echo "Unknown theme: $THEME"
         exit 1
         ;;
 esac
 
+# Apply Hyprland window borders
 hyprctl eval "hl.config({
     general = {
         col = {
@@ -62,5 +64,16 @@ hyprctl eval "hl.config({
         }
     }
 })"
+
+# Update every Fastfetch module key color
+if [[ -f "$FASTFETCH_CONFIG" ]]; then
+    sed -i -E \
+        "s/(\"keyColor\"[[:space:]]*:[[:space:]]*)\"[^\"]+\"/\1\"$KEY_COLOR\"/g" \
+        "$FASTFETCH_CONFIG"
+
+    echo "Fastfetch colors updated for $THEME."
+else
+    echo "Fastfetch config not found: $FASTFETCH_CONFIG"
+fi
 
 echo "$THEME desktop borders applied."

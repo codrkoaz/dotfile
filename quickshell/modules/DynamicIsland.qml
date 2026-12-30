@@ -12,7 +12,6 @@ PanelWindow {
 
     property bool launcherOpen: false
     property bool launcherVisible: false
-
     anchors {
         top: true
         left: true
@@ -20,7 +19,7 @@ PanelWindow {
     }
 
     exclusionMode: ExclusionMode.Normal
-    exclusiveZone: 40
+    exclusiveZone: 38
 
     implicitWidth: 580
     implicitHeight: 480
@@ -110,8 +109,23 @@ PanelWindow {
         active: (pill.pickerOpen || panelWindow.launcherOpen) && !grabDelay.running
 
         onCleared: {
+            if (pill.pickerMode !== "") {
+                pill.closingPicker = true;
+                closePickerContentTimer.restart();
+            }
+
             pill.pickerMode = "";
             panelWindow.closeLauncher();
+        }
+    }
+    Timer {
+        id: closePickerContentTimer
+
+        interval: 350
+        repeat: false
+
+        onTriggered: {
+            pill.closingPicker = false;
         }
     }
 
@@ -120,24 +134,24 @@ PanelWindow {
 
         anchors.horizontalCenter: parent.horizontalCenter
         anchors.top: parent.top
-        anchors.topMargin: 2
+        anchors.topMargin: 20
 
         property string pickerMode: ""
         property bool pickerOpen: pickerMode !== ""
-
+        property bool closingPicker: false
         property bool osdVisible: false
         property bool osdMuted: false
         property string osdType: ""
 
         property color selectedThemeColor: Colors.background
-        property string selectedThemeName: "Nord"
-        property string selectedThemeFolder: "nord"
+        property string selectedThemeName: "Anime"
+        property string selectedThemeFolder: "anime"
 
-        property bool expanded: hover.hovered || pickerOpen || osdVisible || panelWindow.launcherOpen
+        property bool expanded: pill.hovered || pickerOpen || osdVisible || panelWindow.launcherOpen
 
-        width: panelWindow.launcherOpen ? 500 : pill.pickerMode === "power" ? 430 : pickerOpen ? 600 : osdVisible && osdType === "volume" && volumeWidget.muteOnly ? 65 : osdVisible ? 170 : hover.hovered ? 600 : 65
-        height: panelWindow.launcherOpen ? 420 : pill.pickerMode === "power" ? 135 : pickerOpen ? 190 : osdVisible && osdType === "volume" && volumeWidget.muteOnly ? 30 : osdVisible ? 32 : hover.hovered ? 180 : 30
+        width: panelWindow.launcherOpen ? 500 : pill.pickerMode === "power" ? 430 : pickerOpen ? 600 : osdVisible && osdType === "volume" && volumeWidget.muteOnly ? 60 : osdVisible ? 170 : pill.hovered ? 600 : 60
 
+        height: panelWindow.launcherOpen ? 420 : pill.pickerMode === "power" ? 135 : pickerOpen ? 190 : osdVisible && osdType === "volume" && volumeWidget.muteOnly ? 25.5 : osdVisible ? 32 : pill.hovered ? 180 : 25.5
         cornerRadius: panelWindow.launcherOpen ? 24 : expanded ? 30 : height / 2
 
         backgroundColor: "black"
@@ -175,16 +189,9 @@ PanelWindow {
             }
         }
 
-        Behavior on cornerRadius {
-            NumberAnimation {
-                duration: 250
-                easing.type: Easing.OutBack
-            }
-        }
-
-        HoverHandler {
-            id: hover
-        }
+        // HoverHandler {
+        // id: hover
+        // }
 
         Clock {
             anchors.centerIn: parent
@@ -216,7 +223,7 @@ PanelWindow {
 
             expanded: pill.expanded
 
-            visible: pill.pickerMode === "" && !pill.osdVisible && !panelWindow.launcherVisible
+            visible: pill.pickerMode === "" && !pill.osdVisible && !panelWindow.launcherVisible && !pill.closingPicker
         }
 
         Themes {
@@ -242,6 +249,8 @@ PanelWindow {
             z: 20
 
             onCloseRequested: {
+                pill.closingPicker = true;
+                closePickerContentTimer.restart();
                 pill.pickerMode = "";
             }
         }

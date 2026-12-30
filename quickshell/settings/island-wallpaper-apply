@@ -26,6 +26,6 @@ awww img "$WALLPAPER" \
     --transition-type fade \
     --transition-duration 1
 
-echo "$WALLPAPER" > "$HOME/Dev/dotfile/quickshell/current-wallpaper"
+echo "$WALLPAPER" > "$(dirname "$(realpath "${BASH_SOURCE[0]}")")/../current-wallpaper"
 
 echo "Wallpaper applied: $WALLPAPER"

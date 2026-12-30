@@ -1,4 +1,3 @@
-
 import QtQuick
 import QtQuick.Effects
 import Quickshell
@@ -8,7 +7,7 @@ import "../settings"
 Item {
     id: powerMenu
 
-    signal closeRequested()
+    signal closeRequested
 
     implicitWidth: 360
     implicitHeight: 135
@@ -29,86 +28,80 @@ Item {
         command: ["sh", "-c", ""]
 
         onExited: (exitCode, exitStatus) => {
-            console.log("Power action process exited:", exitCode, exitStatus)
+            console.log("Power action process exited:", exitCode, exitStatus);
 
             if (exitCode !== 0) {
-                powerMenu.statusText = "Action failed - check terminal"
-                console.warn("Power action failed:", exitCode)
+                powerMenu.statusText = "Action failed - check terminal";
+                console.warn("Power action failed:", exitCode);
             }
         }
     }
 
     function executeAction(action) {
-        let command = ""
+        let command = "";
 
         switch (action) {
         case "Sleep":
-            command = "systemctl suspend"
-            break
-
+            command = "systemctl suspend";
+            break;
         case "Log out":
-            command = "hyprctl dispatch exit"
-            break
-
+            command = "hyprctl dispatch 'hl.dsp.exit()'";
+            break;
         case "Lock":
-            command = "if command -v hyprlock >/dev/null 2>&1; then exec hyprlock; elif command -v swaylock >/dev/null 2>&1; then exec swaylock; elif command -v gtklock >/dev/null 2>&1; then exec gtklock; else loginctl lock-session; fi"
-            break
-
+            command = "if command -v hyprlock >/dev/null 2>&1; then exec hyprlock; elif command -v swaylock >/dev/null 2>&1; then exec swaylock; elif command -v gtklock >/dev/null 2>&1; then exec gtklock; else loginctl lock-session; fi";
+            break;
         case "Reboot":
-            command = "systemctl reboot"
-            break
-
+            command = "systemctl reboot";
+            break;
         case "Shut down":
-            command = "systemctl poweroff"
-            break
-
+            command = "systemctl poweroff";
+            break;
         default:
-            console.warn("Unknown power action:", action)
-            return
+            console.warn("Unknown power action:", action);
+            return;
         }
 
-        console.log("POWER ACTION ACTIVATED:", action)
+        console.log("POWER ACTION ACTIVATED:", action);
 
-        powerActionProcess.command = ["sh", "-c", command]
-        powerActionProcess.running = true
+        powerActionProcess.command = ["sh", "-c", command];
+        powerActionProcess.running = true;
     }
 
     function beginHold(action) {
         if (holdTimer.running)
-            return
+            return;
+        selectedAction = action;
+        progress = 0;
+        statusText = "Keep holding to " + action.toLowerCase();
 
-        selectedAction = action
-        progress = 0
-        statusText = "Keep holding to " + action.toLowerCase()
-
-        holdTimer.elapsed = 0
-        holdTimer.start()
+        holdTimer.elapsed = 0;
+        holdTimer.start();
     }
 
     function cancelHold() {
-        holdTimer.stop()
-        holdTimer.elapsed = 0
+        holdTimer.stop();
+        holdTimer.elapsed = 0;
 
-        selectedAction = ""
-        progress = 0
-        statusText = "Hold an icon to confirm"
+        selectedAction = "";
+        progress = 0;
+        statusText = "Hold an icon to confirm";
     }
 
     function completeHold() {
-        const action = selectedAction
+        const action = selectedAction;
 
-        holdTimer.stop()
-        holdTimer.elapsed = 0
+        holdTimer.stop();
+        holdTimer.elapsed = 0;
 
-        progress = 1
-        statusText = "Executing " + action.toLowerCase()
+        progress = 1;
+        statusText = "Executing " + action.toLowerCase();
 
-        console.log("POWER ACTION ACTIVATED:", action)
+        console.log("POWER ACTION ACTIVATED:", action);
 
-        selectedAction = ""
-        progress = 0
+        selectedAction = "";
+        progress = 0;
 
-        executeAction(action)
+        executeAction(action);
     }
 
     Timer {
@@ -120,15 +113,12 @@ Item {
         property int elapsed: 0
 
         onTriggered: {
-            elapsed += interval
+            elapsed += interval;
 
-            powerMenu.progress = Math.min(
-                1,
-                elapsed / powerMenu.holdDuration
-            )
+            powerMenu.progress = Math.min(1, elapsed / powerMenu.holdDuration);
 
             if (elapsed >= powerMenu.holdDuration) {
-                powerMenu.completeHold()
+                powerMenu.completeHold();
             }
         }
     }
@@ -187,37 +177,28 @@ Item {
                             anchors.fill: parent
 
                             onPaint: {
-                                const ctx = getContext("2d")
-                                ctx.clearRect(0, 0, width, height)
+                                const ctx = getContext("2d");
+                                ctx.clearRect(0, 0, width, height);
 
-                                const c = width / 2
-                                const r = 20
+                                const c = width / 2;
+                                const r = 20;
 
-                                ctx.lineWidth = 2
-                                ctx.strokeStyle =
-                                    powerMenu.mutedColor.toString()
+                                ctx.lineWidth = 2;
+                                ctx.strokeStyle = powerMenu.mutedColor.toString();
 
-                                ctx.beginPath()
-                                ctx.arc(c, c, r, 0, Math.PI * 2)
-                                ctx.stroke()
+                                ctx.beginPath();
+                                ctx.arc(c, c, r, 0, Math.PI * 2);
+                                ctx.stroke();
 
                                 if (powerMenu.selectedAction === modelData.name) {
-                                    ctx.strokeStyle =
-                                        powerMenu.accentColor.toString()
+                                    ctx.strokeStyle = powerMenu.accentColor.toString();
 
-                                    ctx.lineWidth = 2.5
-                                    ctx.lineCap = "round"
+                                    ctx.lineWidth = 2.5;
+                                    ctx.lineCap = "round";
 
-                                    ctx.beginPath()
-                                    ctx.arc(
-                                        c,
-                                        c,
-                                        r,
-                                        -Math.PI / 2,
-                                        -Math.PI / 2 +
-                                        Math.PI * 2 * powerMenu.progress
-                                    )
-                                    ctx.stroke()
+                                    ctx.beginPath();
+                                    ctx.arc(c, c, r, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * powerMenu.progress);
+                                    ctx.stroke();
                                 }
                             }
 
@@ -225,15 +206,15 @@ Item {
                                 target: powerMenu
 
                                 function onProgressChanged() {
-                                    progressRing.requestPaint()
+                                    progressRing.requestPaint();
                                 }
 
                                 function onSelectedActionChanged() {
-                                    progressRing.requestPaint()
+                                    progressRing.requestPaint();
                                 }
 
                                 function onAccentColorChanged() {
-                                    progressRing.requestPaint()
+                                    progressRing.requestPaint();
                                 }
                             }
                         }
@@ -277,16 +258,16 @@ Item {
                             anchors.fill: parent
 
                             onPressed: {
-                                powerMenu.beginHold(modelData.name)
+                                powerMenu.beginHold(modelData.name);
                             }
 
                             onReleased: {
                                 if (holdTimer.running)
-                                    powerMenu.cancelHold()
+                                    powerMenu.cancelHold();
                             }
 
                             onCanceled: {
-                                powerMenu.cancelHold()
+                                powerMenu.cancelHold();
                             }
                         }
                     }
@@ -311,9 +292,7 @@ Item {
 
             text: powerMenu.statusText
 
-            color: powerMenu.selectedAction === ""
-                   ? powerMenu.mutedColor
-                   : powerMenu.accentColor
+            color: powerMenu.selectedAction === "" ? powerMenu.mutedColor : powerMenu.accentColor
 
             font.pixelSize: 11
         }
