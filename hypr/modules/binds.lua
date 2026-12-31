@@ -43,7 +43,9 @@ hl.bind("ALT + W", hl.dsp.exec_cmd("qs -p /home/koaz/Dev/dotfile/quickshell/shel
 
 hl.bind("ALT + T", hl.dsp.exec_cmd("qs -p /home/koaz/Dev/dotfile/quickshell/shell.qml ipc call island openThemes"))
 
--- hl.bind("ALT + W", hl.dsp.exec_cmd("qs ipc call island openWallpapers"))
+-- Screenshots
+hl.bind("ALT + A", hl.dsp.exec_cmd("bash ~/Dev/dotfile/quickshell/settings/island-screenshot area"))
+hl.bind("Print", hl.dsp.exec_cmd("bash ~/Dev/dotfile/quickshell/settings/island-screenshot full"))
 
 -- Move focus with mainMod + arrow keys
 hl.bind(mainMod .. " + left", hl.dsp.focus({ direction = "left" }))
