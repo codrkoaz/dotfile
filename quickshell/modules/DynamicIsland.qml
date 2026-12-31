@@ -19,7 +19,7 @@ PanelWindow {
     }
 
     exclusionMode: ExclusionMode.Normal
-    exclusiveZone: 38
+    exclusiveZone: 63
 
     implicitWidth: 580
     implicitHeight: 480
@@ -128,6 +128,15 @@ PanelWindow {
             pill.closingPicker = false;
         }
     }
+Item {
+    id: hoverZone
+    anchors.fill: pill
+    anchors.margins: -10
+
+    HoverHandler {
+        id: zoneHover
+    }
+}
 
     IslandBackground {
         id: pill
@@ -188,11 +197,6 @@ PanelWindow {
                 easing.type: Easing.OutBack
             }
         }
-
-        // HoverHandler {
-        // id: hover
-        // }
-
         Clock {
             anchors.centerIn: parent
             opacity: pill.expanded ? 0 : 1
