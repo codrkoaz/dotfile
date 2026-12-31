@@ -37,64 +37,64 @@
         {
             "type": "os",
             "key": " ",
-            "keyColor": "#A7C080",  // = color4
+            "keyColor": "#88C0D0",  // = color4
         },
         {
             "type": "kernel",
             "key": " ",
-            "keyColor": "#A7C080",
+            "keyColor": "#88C0D0",
         },
         {
             "type": "packages",
             "format": "{} (pacman)",
             "key": " ",
-            "keyColor": "#A7C080",  
+            "keyColor": "#88C0D0",  
         },
         {
             "type": "shell",
             "key": " ",
-            "keyColor": "#A7C080", 
+            "keyColor": "#88C0D0", 
         },
         {
             "type": "terminal",
             "key": " ",
-            "keyColor": "#A7C080", 
+            "keyColor": "#88C0D0", 
         },
         {
             "type": "wm",
             "key": " ",
-            "keyColor": "#A7C080", 
+            "keyColor": "#88C0D0", 
         },
         {
             "type": "cursor",
             "key": " ",
-            "keyColor": "#A7C080", 
+            "keyColor": "#88C0D0", 
         },
         {
             "type": "terminalfont",
             "key": " ",
-            "keyColor": "#A7C080", 
+            "keyColor": "#88C0D0", 
         },
         {
             "type": "uptime",
             "key": " ",
-            "keyColor": "#A7C080", 
+            "keyColor": "#88C0D0", 
         },
         {
             "type": "datetime",
             "format": "{1}-{3}-{11}",
             "key": " ",
-            "keyColor": "#A7C080", 
+            "keyColor": "#88C0D0", 
         },
        {
             "type": "media",
             "key": "󰝚 ",
-            "keyColor": "#A7C080", 
+            "keyColor": "#88C0D0", 
         },
         {
             "type": "player",
             "key": " ",
-            "keyColor": "#A7C080", 
+            "keyColor": "#88C0D0", 
         },
         "break",
       {
