@@ -48,7 +48,7 @@ Item {
             command = "hyprctl dispatch 'hl.dsp.exit()'";
             break;
         case "Lock":
-            command = "if command -v hyprlock >/dev/null 2>&1; then exec hyprlock; elif command -v swaylock >/dev/null 2>&1; then exec swaylock; elif command -v gtklock >/dev/null 2>&1; then exec gtklock; else loginctl lock-session; fi";
+            command = "qs -n -d -p '" + Quickshell.shellDir + "/lockscreen/shell.qml'";
             break;
         case "Reboot":
             command = "systemctl reboot";
